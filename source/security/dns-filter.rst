@@ -15,6 +15,10 @@ menyudan **Security Profiles → DNS Filtering** bo'limini tanlang
    **Enable DNS filtering** yoqilgan va mijozlar firewall DNS'idan
    foydalanayotgan bo'lishi kerak (qarang: :doc:`/network/dhcp`).
 
+Agar filtrlash o'chirilgan bo'lsa, sahifa yuqorisida *DNS filtering is
+turned off — nothing is being blocked* ogohlantirishi va **Open DNS
+settings** havolasi chiqadi.
+
 Sahifa ikki tabdan iborat: **Filtering** va **Configuration**.
 
 Filtering tabi
@@ -73,6 +77,9 @@ biridagi domenlar soni.
 Kategoriya o'chirilsa, uning domenlari bloklangan holda qoladi — faqat
 yorlig'ini yo'qotadi.
 
+Mavjud ro'yxatning nomi, kategoriyasi va izohini **Edit list** orqali
+o'zgartirish, faylini yangilash yoki ro'yxatni o'chirish mumkin.
+
 Blocked names (bloklangan nomlar)
 ---------------------------------
 
@@ -93,7 +100,8 @@ Bitta domenni bloklash uchun **Block a domain** tugmasini bosing:
 - **Also block every subdomain** — barcha subdomenlarni ham bloklash.
 
 **Save** tugmasini bosing. Ko'p nomlarni birdaniga qo'shish uchun
-**Paste names** dan foydalaning.
+**Paste names** dan foydalaning: har qatorda bitta domen yoki bo'sh joy /
+vergul bilan ajratilgan bir nechta domen.
 
 Configuration tabi
 ==================
@@ -126,9 +134,13 @@ ko'rsatiladi.
 
 **Download CA certificate** tugmasi orqali CA'ni yuklab oling va mijoz
 qurilmalariga ishonchli sifatida o'rnating — shunda ular sertifikat
-ogohlantirishi o'rniga blok sahifasini ko'radi. Kerak bo'lsa
-**Advanced: use a fixed certificate instead** orqali bitta qat'iy
-sertifikatdan foydalanish mumkin.
+ogohlantirishi o'rniga blok sahifasini ko'radi.
+
+**Advanced: use a fixed certificate instead** — har bir sayt uchun alohida
+sertifikat o'rniga bitta qat'iy sertifikatdan foydalanish: **Certificate
+(PEM)** va **Private key (PEM)** fayllarini tanlab **Upload** ni bosing.
+Qaytadan har-sayt sertifikatlariga o'tish uchun **Remove — use per-site
+certificates** tugmasini bosing.
 
 Query logging (so'rovlarni jurnalga yozish)
 -------------------------------------------

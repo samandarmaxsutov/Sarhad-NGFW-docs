@@ -81,9 +81,33 @@ bosing.
 
 Guruhlar ruxsat etilgan tarmoqlar va protokollarni birlashtiradi — ularni
 ko'p foydalanuvchilarga bir vaqtda qo'llash mumkin. Jadval ustunlari:
-**Name**, **Members**, **Subnets**, **Protocols**, **Mode**. Yangi guruh uchun
-**New Group** tugmasini bosing va nom, rejim (split/full), ruxsat etilgan
-tarmoqlar va protokollarni belgilang.
+**Name**, **Members**, **Subnets**, **Protocols**, **Mode**.
+
+**New Group** tugmasini bosing:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Maydon
+     - Tavsifi
+   * - **Name** \*
+     - Guruh nomi (masalan, ``developers``).
+   * - **Route mode**
+     - Split-tunnel yoki full-tunnel.
+   * - **Allowed subnets**
+     - Guruh a'zolari kira oladigan ichki tarmoqlar (har qatorda bitta CIDR).
+       Bo'sh — gateway sozlamasi meros qilinadi.
+   * - **Allowed protocols**
+     - Ruxsat etilgan protokol/portlar (masalan, ``tcp/443``, ``udp/53``,
+       ``icmp``, ``any``).
+   * - **Idle timeout (s)**
+     - Faolsizlikdan so'ng sessiyani uzish vaqti (``0`` — cheksiz).
+   * - **Max concurrent**
+     - Bir a'zo uchun bir vaqtdagi maksimal sessiyalar soni (``0`` —
+       cheksiz).
+   * - **ACL ID**
+     - Guruh trafigiga qo'llaniladigan ACL (ixtiyoriy).
 
 3. Foydalanuvchilar (Users)
 ===========================
@@ -108,8 +132,12 @@ mumkin. **New User** tugmasini bosing:
 - **Group** — guruh (``No group`` — gateway standartlari qo'llaniladi).
 - **Gateway** — foydalanuvchini aniq gateway'ga biriktirish (to'g'ri mijoz
   paketi yaratilishi uchun). ``Any`` — birinchi yoqilgan gateway.
-- **Advanced (overrides)** — shu foydalanuvchi uchun statik virtual IP,
-  amal qilish muddati, ruxsat etilgan tarmoq/protokollarni alohida belgilash.
+- **Advanced (overrides)** — faqat shu foydalanuvchi uchun:
+
+  - **Static virtual IP** — har doim bir xil virtual IP berish;
+  - **Expires at** — hisobning amal qilish muddati;
+  - **Allowed subnets override** / **Allowed protocols override** — guruh
+    yoki gateway sozlamasi o'rniga alohida ruxsatlar.
 
 **Create** tugmasini bosing.
 
@@ -139,7 +167,8 @@ Faylni foydalanuvchiga **xavfsiz** yo'l bilan yetkazing.
 Boshqa amallar
 ==============
 
-Foydalanuvchi qatorida tahrirlash, parolni yangilash (**Rotate**),
+Foydalanuvchi qatorida tahrirlash, parolni yangilash (**Rotate password**
+oynasida yangi parol kiritib **Rotate** ni bosing),
 yoqish/o'chirish va o'chirish amallari mavjud. Faol sessiyalarni
 :doc:`/vpn/overview` sahifasida kuzatish va kerak bo'lsa uzish mumkin.
 

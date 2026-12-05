@@ -152,6 +152,14 @@ Qo'llanma bo'limlari veb-interfeysning chap menyusi tartibida joylashgan:
      - Trafik, URL, DNS, VPN, IDS/IPS va tizim jurnallari hamda jurnal
        sozlamalari.
 
+.. note::
+
+   Sozlamalar **avtomatik saqlanadi**: har bir o'zgarish (**Save**, **Apply**
+   yoki **Create** bosilganda) qurilma diskiga yoziladi va qayta yuklangandan
+   keyin ham saqlanib qoladi. Alohida "konfiguratsiyani saqlash" amali talab
+   qilinmaydi. Faqat firewall qoidalari uchun o'zgarishlarni kuchga kiritish
+   maqsadida **Apply Rules** ni bosish kerak (qarang: :doc:`/policies/acl`).
+
 .. tip::
 
    Konfiguratsiyaning zaxira nusxasini muntazam oling: chap pastki

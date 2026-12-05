@@ -61,9 +61,10 @@ QUIC (HTTP/3)
 =============
 
 QUIC — UDP ustida ishlaydigan HTTP/3 protokoli bo'lib, uni odatiy TLS kabi
-ochib bo'lmaydi. **QUIC (HTTP/3)** bo'limida QUIC trafigiga munosabatni
-belgilang — uni bloklash brauzerlarni tekshirib bo'ladigan oddiy HTTPS
-(TCP) ga qaytishga majbur qiladi.
+ochib bo'lmaydi. **QUIC (HTTP/3)** bo'limini oching va bloklanadigan UDP
+portlarini qo'shing (odatda ``443``). Bu portlardagi UDP trafik tashlab
+yuboriladi va brauzerlar tekshirib bo'ladigan oddiy HTTPS (TCP) ga qaytadi.
+Port qo'shilmagan bo'lsa, bo'limda *No QUIC ports blocked* ko'rsatiladi.
 
 O'zgarishlarni kuchga kiritish
 ==============================

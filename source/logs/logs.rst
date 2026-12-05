@@ -21,6 +21,12 @@ Barcha jurnal turlarida bir xil boshqaruv elementlari mavjud:
 - **Load** — yuklanadigan yozuvlar soni (``500``, ``1000``, ``5000``) va
   sahifadagi qatorlar soni (``25`` – ``200``).
 - **Clear log** — joriy jurnalni tozalash.
+- **Yozuv tafsilotlari** — qatorni bosing: **Log details** oynasida yozuvning
+  barcha maydonlari ko'rsatiladi.
+- **Yuklab olish** — tanlangan vaqt oralig'idagi *barcha* mos yozuvlarni
+  (faqat ekrandagilarni emas) faylga yuklab olish. Formatlar:
+  ``Spreadsheet (.csv)``, ``JSON lines (.jsonl)`` yoki ``Log file (.log)``.
+  ``Custom range…`` tanlanganda **From** / **To** sanalari kiritiladi.
 
 Agar tanlangan oraliqda juda ko'p yozuv bo'lsa, eng yangi 1000 tasi
 ko'rsatiladi va tizim oraliqni toraytirish, filtr qo'shish yoki barchasini

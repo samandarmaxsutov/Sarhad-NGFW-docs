@@ -25,8 +25,8 @@ Har bir WAN interfeysi o'zi orqali chiquvchi trafikka manba NAT'ni
 chiqadi. Alohida qoida yaratish shart emas. **Interfaces** jadvalida har bir
 WAN uchun:
 
-- **Mode** — manzil rejimi (masalan, ``Interface address`` — interfeysning
-  o'z manzili).
+- **Mode** — manzil rejimi: ``Interface address`` (interfeysning o'z
+  manzili) yoki IP hovuzi (pool).
 - **Translated to** — almashtiriladigan tashqi manzil.
 
 Manzil rejimi interfeys sozlamalarida belgilanadi

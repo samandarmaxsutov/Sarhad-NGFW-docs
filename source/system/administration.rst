@@ -43,13 +43,24 @@ Boshqaruv paneli qurilmaning o'z CA'si imzolagan sertifikat bilan ishlaydi.
   boshqaruv kompyuterlariga bir marta o'rnating (yoki guruh siyosati orqali
   tarqating) — shundan so'ng brauzer ogohlantirish ko'rsatmaydi, sertifikat
   yangilanganda yoki boshqaruv manzili o'zgarganda ham. **How to install it**
-  havolasida o'rnatish yo'riqnomasi bor.
+  bo'limida operatsion tizimlar bo'yicha yo'riqnoma bor:
+
+  - *Windows* — faylni oching → **Install Certificate** → **Local Machine** →
+    *Trusted Root Certification Authorities*;
+  - *macOS* — faylni oching, *System* keychain'ga qo'shing va ishonchli deb
+    belgilang;
+  - *Linux* — faylni ``/usr/local/share/ca-certificates/`` ga nusxalab
+    ``update-ca-certificates`` ni ishga tushiring;
+  - *Firefox* — o'z sertifikat omboridan foydalanadi: **Settings → Privacy &
+    Security → View Certificates → Import**.
 - **Valid for** — sertifikat amal qiladigan manzillar (masalan,
   ``192.168.255.240, 127.0.0.1, localhost``).
 - **Issued by**, **Expires** (avtomatik yangilanadi), **Fingerprint
   (SHA-256)** — sertifikat ma'lumotlari.
 - **Issue a new certificate** — yangi sertifikat chiqarish;
-  **Upload your own** — o'z sertifikatingizni yuklash.
+  **Upload your own** — o'z sertifikatingizni yuklash: **Certificate** va
+  **Private key** PEM fayllarini tanlab **Install** ni bosing (sertifikat
+  oraliq sertifikatlarni ham o'z ichiga olishi mumkin).
 
 O'zgarishlarni **Save** bilan saqlang; **Restore defaults** — standart
 qiymatlarga qaytarish.
@@ -93,6 +104,8 @@ Rollar va ko'rinish
 
 Shu sababli ``admin`` hisobida ro'yxat bo'sh bo'lishi mumkin
 (``0 VISIBLE USERS``) — u ``root`` va boshqa ``admin`` hisoblarini ko'rmaydi.
+``readonly`` sessiyasida esa *User inventory is not available* xabari
+ko'rsatiladi.
 
 Foydalanuvchi qo'shish
 ----------------------
@@ -192,6 +205,17 @@ Maintenance tabi
    * - **Reset configuration**
      - Konfiguratsiyani zavod sozlamalariga qaytaradi (**Reset**). Jurnallar
        va hisoblar saqlanib qoladi.
+
+**Reset** bosilganda **Confirm factory reset** oynasi ochiladi:
+
+- **Reset configuration** — faqat konfiguratsiya tiklanadi; jurnallar va
+  hisoblar saqlanadi.
+- **Full reset** — bundan tashqari foydalanuvchi hisoblari va boshqaruv
+  manzili ham standart holatga qaytadi (standart ``root`` / ``admin`` hisoblari va MGMT
+  manzili). Shundan so'ng qurilmaga konsol orqali qayta ulanish kerak
+  bo'lishi mumkin.
+- Tasdiqlash uchun **Your password** maydoniga parolingizni kiriting va
+  **I understand this cannot be undone** belgisini qo'ying.
 
 .. warning::
 

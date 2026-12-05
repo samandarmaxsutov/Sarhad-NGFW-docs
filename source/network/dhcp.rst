@@ -89,7 +89,9 @@ Reservations
 
 Zaxiralangan manzil har doim bitta qurilmaga (MAC manzil bo'yicha) beriladi —
 qurilma onlayn bo'lmasa ham. **Add reservation** tugmasini bosib IP, MAC va
-xost nomini kiriting. Printerlar, serverlar va kameralar uchun qulay.
+xost nomini kiriting. MAC manzil ikki nuqta, chiziqcha bilan yoki
+ajratgichsiz yozilishi mumkin (uchala ko'rinish ham qabul qilinadi).
+Printerlar, serverlar va kameralar uchun qulay.
 
 Address map
 ===========

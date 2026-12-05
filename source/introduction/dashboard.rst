@@ -72,6 +72,18 @@ Vidjetlar
      - Yuqori (upstream) DNS serverlar va DNS kesh bandligi.
    * - **License**
      - Litsenziya nashri, muddati, yoqilgan funksiyalar va Machine ID.
+   * - **Intrusion alerts** \*
+     - IDS/IPS ogohlantirishlari (qarang: :doc:`/security/ids`).
+   * - **VPN** \*
+     - VPN tunnellar va sessiyalar holati.
+   * - **Critical problems** \*
+     - :doc:`/system/diagnostics` topgan jiddiy muammolar.
+   * - **System Information** \*
+     - Xost nomi (*Hostname*), dasturiy ta'minot versiyasi (*Firmware*),
+       boshqaruv va WAN manzillari (*MGMT IP*, *WAN IP*), ish vaqti
+       (*Uptime*), tizim vaqti va Machine ID.
+
+\* — standart holatda yashirin; **Add widget** orqali qo'shiladi.
 
 Navigatsiya
 ===========

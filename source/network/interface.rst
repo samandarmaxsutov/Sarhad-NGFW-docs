@@ -115,6 +115,14 @@ Interfeys qatoridagi **Edit** (qalam) tugmasini bosing — o'ng tomonda
    * - **Use DHCP**
      - Yoqilsa, interfeys manzilni tashqi DHCP serverdan oladi (odatda WAN
        uchun).
+   * - **WAN Source NAT**
+     - Faqat WAN zonasida. ``Use interface IP`` — chiquvchi trafik interfeysning
+       o'z manzili ostida chiqadi (standart). ``Assign IP pool`` — NAT uchun
+       manzillar hovuzini belgilash (bir nechta ommaviy IP bo'lganda).
+   * - **Gateway**
+     - Faqat WAN zonasida. Standart marshrut uchun keyingi tugun (shu
+       interfeys tarmog'idagi manzil). **Use DHCP** yoqilgan bo'lsa, DHCP'dan
+       olinadi (option 3); qo'lda berish uchun **Use DHCP** ni o'chiring.
    * - **Preferred WAN egress**
      - Bir nechta WAN bo'lganda bu zonaning internetga chiquvchi trafigini
        bitta WAN'ga biriktirish. ``Auto (FIB / ECMP)`` — marshrutlash
@@ -132,12 +140,35 @@ Interfeys qatoridagi **Edit** (qalam) tugmasini bosing — o'ng tomonda
 O'zgarishlarni kuchga kiritish uchun **Apply** tugmasini bosing; **Close**
 — panelni yopadi.
 
-.. note::
+WAN interfeysi uchun tahrirlash paneli:
 
-   Tarmoq sozlamalari o'zgartirilgach, tizim o'zgarishni tasdiqlashni
-   so'raydi (**Keep** / **Revert now**). Agar o'zgarish boshqaruv aloqasini
-   uzib qo'ysa va siz tasdiqlay olmasangiz, sozlama belgilangan vaqtdan so'ng
-   avtomatik ravishda avvalgi holatga qaytariladi.
+.. image:: /_static/img/interface_edit_wan.png
+   :alt: WAN interfeysini tahrirlash
+   :align: center
+   :width: 100%
+
+Boshqaruv (MGMT) interfeysini tahrirlash
+----------------------------------------
+
+MGMT interfeysi (masalan, ``ens34``) ma'lumotlar tekisligidan tashqarida
+ishlaydi, shuning uchun uning paneli boshqacha — faqat **Management address**
+bo'limi bor:
+
+.. image:: /_static/img/interface_edit_mgmt.png
+   :alt: Boshqaruv interfeysini tahrirlash
+   :align: center
+   :width: 100%
+
+- **Addressing** — ``DHCP`` yoki ``Static``.
+- ``Static`` tanlanganda: **IP address**, **Prefix**, **Gateway** va
+  **DNS servers**.
+
+O'zgarish qayta ishga tushirishsiz darhol qo'llanadi. Eski manzil siz yangi
+manzilga ulanmaguningizcha ishlab turadi: sahifa yuqorisida **Open new
+address** havolasi va **Keep** / **Revert now** tugmalari chiqadi. Yangi
+manzil orqali ulanib **Keep** ni bosing. **Ikki daqiqa** ichida ulanmasangiz,
+sozlama o'zi avvalgi holatga qaytadi — shu sababli noto'g'ri manzil kiritib
+boshqaruvni yo'qotib qo'yish xavfi kam.
 
 VLAN qo'shish
 =============

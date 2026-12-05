@@ -73,6 +73,22 @@ Litsenziya muddati va ogohlantirishlar
 - Muddat tugagach, boshqaruv konsoli yangi litsenziya faollashtirilmaguncha
   qulflanadi.
 
+Soat noto'g'ri bo'lsa
+=====================
+
+Agar tizim soati qurilma tasdiqlay oladigan vaqtdan oldinga ketib qolgan
+bo'lsa, sahifa litsenziya muddati tugamaganini, balki soat noto'g'ri ekanini
+ko'rsatadi va **Correct it on Date & Time** havolasini beradi. Vaqtni
+:doc:`/system/administration` dagi **Date & time** tabida to'g'rilang.
+
+Litsenziyani o'chirish
+======================
+
+**Deactivate license on this appliance** — o'rnatilgan litsenziyani shu
+qurilmadan olib tashlash (masalan, uni boshqa kalit bilan almashtirishdan
+oldin). Litsenziya o'chirilgach, boshqaruv paneli yangi litsenziya
+faollashtirilmaguncha yopiladi.
+
 Litsenziyani uzaytirish
 =======================
 

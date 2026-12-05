@@ -47,8 +47,22 @@ Siyosatni interfeysga qo'llash
 ==============================
 
 Yaratilgan siyosatni interfeysga biriktirish uchun siyosat kartasidagi
-qo'llash tugmasini bosing, interfeysni tanlang va **Apply** ni bosing.
-Siyosat butun interfeys o'tkazuvchanligini cheklaydi.
+qo'llash tugmasini bosing — **Apply Policy to Interface** oynasi ochiladi:
+
+- **Policy** — qo'llaniladigan siyosat.
+- **Direction** — yo'nalish:
+
+  - **IN (Input)** — interfeysga *kiruvchi* trafikni cheklaydi.
+  - **OUT (Output)** — interfeysdan *chiquvchi* trafikni cheklaydi.
+
+- **Interface** — siyosat qo'llaniladigan interfeys.
+
+**Apply** tugmasini bosing.
+
+- Har bir interfeysda har bir yo'nalish uchun **bitta** siyosat bo'ladi.
+  Siyosati bor interfeyslar ro'yxatda o'sha siyosat bilan ko'rsatiladi.
+- Bitta siyosat bir nechta joyga qo'llansa, har biri **alohida, mustaqil**
+  limit oladi — umumiy (bo'lingan) limit emas.
 
 Misol
 =====
@@ -58,7 +72,8 @@ Mehmonlar tarmog'i (``GUEST`` VLAN) uchun 20 Mbit/s cheklov:
 - **Policy Name:** ``guest-20m``
 - **Committed Rate:** ``20`` Mbit/s
 - **Committed Burst:** ``2`` MB
-- Interfeys: ``GUEST``
+- Interfeys: ``GUEST``, yo'nalish: **OUT** (mehmonlarga ketayotgan
+  yuklab olish trafigi)
 
 .. note::
 
