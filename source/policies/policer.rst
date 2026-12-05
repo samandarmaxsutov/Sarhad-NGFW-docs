@@ -1,78 +1,68 @@
-==================================================
-Trafik tezligini cheklash (Traffic Policing / QoS)
-==================================================
+=====================================
+Trafik tezligini cheklash (Policer)
+=====================================
 
-Trafik tezligini cheklash (Traffic Policing) tarmoq trafigining tezligini
-(bandwidth) cheklash imkonini beradi. Bu orqali ayrim interfeyslar yoki
-foydalanuvchilarning tarmoq resurslarini haddan tashqari band qilib qo'yishining
-oldi olinadi. Ushbu bo'limga o'tish uchun chap menyudan **Firewall → Policer**
-bo'limini tanlang (``/policer``).
+Traffic Policer interfeys orqali o'tadigan trafik tezligini (o'tkazuvchanlikni)
+cheklaydi. Bu kanalni adolatli taqsimlash va ma'lum segmentlar butun kanalni
+egallab olmasligi uchun ishlatiladi. Bu bo'limga o'tish uchun chap menyudan
+**Firewall Policies → Policer** bo'limini tanlang (``/policer``).
 
-.. image:: ../_static/qos.png
-   :alt: Traffic Policing (QoS) sahifasi
+.. image:: /_static/img/policer.png
+   :alt: Traffic Policer sahifasi
    :align: center
    :width: 100%
 
-Qanday ishlaydi
-===============
+Sahifada mavjud QoS siyosatlari va har biri bo'yicha bugungi (yarim tundan
+beri) trafik hajmi ko'rsatiladi. **Refresh** tugmasi ma'lumotlarni yangilaydi.
 
-Cheklov "token bucket" (token chelaki) algoritmiga asoslanadi: agar trafik
-belgilangan tezlikdan oshib ketsa, ortiqcha paketlar tashlab yuboriladi. Bu
-interfeysga kiruvchi yoki chiquvchi trafikning maksimal tezligini nazorat
-qilish imkonini beradi.
+QoS siyosatini yaratish
+=======================
 
-QoS siyosati yaratish
-=====================
+**Create Policy** tugmasini bosing:
 
-1. **Create Policy** tugmasini bosing.
-2. Quyidagi parametrlarni kiriting:
-
-   - **Policy Name** — siyosatning tushunarli nomi
-     (masalan, ``100Mbps-limit``).
-   - **Committed Rate (CIR)** — kafolatlangan o'rtacha tezlik. Qiymatni kiritib,
-     birligini (Kbps, Mbps yoki Gbps) tanlang.
-   - **Committed Burst (CB)** — bir vaqtning o'zida ruxsat etilgan maksimal
-     burst (qisqa muddatli ortiqcha) hajmi.
-
-3. **Create** tugmasini bosing.
-
-.. image:: ../_static/add_qos_policy.png
-   :alt: QoS siyosatini yaratish oynasi
+.. image:: /_static/img/policer_add.png
+   :alt: QoS siyosatini yaratish
    :align: center
    :width: 100%
 
-Yaratilgan siyosatlar jadvalda nomi, Rate (CIR), Burst (CB) va qo'llanilgan
-interfeyslari bilan ko'rsatiladi.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Maydon
+     - Tavsifi
+   * - **Policy Name**
+     - Siyosat nomi: harflar, raqamlar, bo'sh joy va ``- _ .`` belgilari,
+       56 belgigacha. **Keyinchalik o'zgartirib bo'lmaydi.**
+   * - **Committed Rate (CIR)**
+     - Kafolatlangan tezlik — Kbit/s, Mbit/s yoki Gbit/s da. Bu tezlikdan
+       oshgan trafik tashlab yuboriladi.
+   * - **Committed Burst (CB)**
+     - Cheklov qo'llanishidan oldin bir vaqtda qabul qilinadigan trafik
+       hajmi (KB yoki MB).
+
+**Create** tugmasini bosing.
 
 Siyosatni interfeysga qo'llash
 ==============================
 
-Siyosat yaratilgandan so'ng uni interfeysga qo'llash kerak. Buning uchun
-ro'yxatdagi siyosat **qatorini ikki marta bosing (double-click)** — qo'llash
-oynasi ochiladi:
+Yaratilgan siyosatni interfeysga biriktirish uchun siyosat kartasidagi
+qo'llash tugmasini bosing, interfeysni tanlang va **Apply** ni bosing.
+Siyosat butun interfeys o'tkazuvchanligini cheklaydi.
 
-- **Policy** — qo'llaniladigan siyosat.
-- **Interface** — siyosat qaysi interfeysga qo'llanishi.
-- **Direction** — yo'nalish:
+Misol
+=====
 
-  - **Input** — interfeysga *kiruvchi* trafikni cheklaydi.
-  - **Output** — interfeysdan *chiquvchi* trafikni cheklaydi.
+Mehmonlar tarmog'i (``GUEST`` VLAN) uchun 20 Mbit/s cheklov:
 
-.. image:: ../_static/apply_qos_polciy.png
-   :alt: QoS siyosatini interfeysga qo'llash oynasi
-   :align: center
-   :width: 100%
-
-Misol: Mehmon tarmog'ini cheklash
----------------------------------
-
-Mehmon foydalanuvchilari tarmog'i internetning butun kanalini band qilib
-qo'ymasligi uchun unga 100 Mbps cheklov qo'yish mumkin. Buning uchun
-``CIR = 100 Mbps`` bo'lgan siyosat yarating va uni mehmon interfeysiga
-**Output** yo'nalishida qo'llang.
+- **Policy Name:** ``guest-20m``
+- **Committed Rate:** ``20`` Mbit/s
+- **Committed Burst:** ``2`` MB
+- Interfeys: ``GUEST``
 
 .. note::
 
    Bu mexanizm trafikni cheklaydi (policing), lekin uni navbatga qo'yib
    kechiktirmaydi (shaping emas). Chegaradan oshgan paketlar darhol tashlab
-   yuboriladi.
+   yuboriladi. Juda kichik **Committed Burst** qiymati TCP ulanishlarida
+   tezlikning keskin pasayishiga olib kelishi mumkin.

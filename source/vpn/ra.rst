@@ -3,40 +3,35 @@ Remote Access VPN (Masofaviy kirish)
 ==========================================
 
 Remote Access (RA) VPN alohida foydalanuvchilarga o'z qurilmasidan (noutbuk,
-telefon) korporativ tarmoqqa xavfsiz ulanish imkonini beradi. Ulanish **IKEv2**
-protokoli va **EAP** (foydalanuvchi nomi/parol) autentifikatsiyasi asosida
-ishlaydi. Bu bo'limga o'tish uchun chap menyudan **VPN → Remote Access**
-bo'limini tanlang (``/vpn/ra``).
+telefon) korporativ tarmoqqa xavfsiz ulanish imkonini beradi. Ulanish
+**IKEv2** protokoli va **EAP** (foydalanuvchi nomi/parol) autentifikatsiyasi
+asosida ishlaydi. Bu bo'limga o'tish uchun chap menyudan
+**VPN → Remote Access** bo'limini tanlang (``/vpn/ra``).
 
-.. image:: ../_static/vpn_remote_access.png
+.. image:: /_static/img/vpn_ra.png
    :alt: Remote Access VPN sahifasi
    :align: center
    :width: 100%
 
-Sahifa uch tabdan iborat: **Gateways** (kirish nuqtalari), **Users**
-(foydalanuvchilar) va **Groups** (guruhlar).
+Sahifa yuqorisida VPN tinglaydigan **WAN** interfeysi tanlanadi (standart:
+``Auto (first WAN)``) va holat ko'rsatiladi (masalan,
+*Listening on vmxnet3-0/2/3/0 (192.168.255.241/24)*).
 
-VPN stekini yoqish
-==================
-
-Sahifaning yuqorisida umumiy boshqaruv elementlari joylashgan:
-
-- **Enable VPN stack** — VPN tizimini yoqadigan/o'chiradigan asosiy tugmacha.
-  O'chirilgan holatda hech bir gateway mijozlarni qabul qilmaydi.
-- **WAN** — VPN tashqi ulanishlarni tinglaydigan interfeys (standart holatda
-  "Auto — first WAN"). Bu interfeysni faqat VPN stek o'chirilgan holatda
-  o'zgartirish mumkin.
-
-Holat satrida tizim qaysi interfeysda tinglayotgani ko'rsatiladi.
+Sahifa uch tabdan iborat: **Gateways**, **Users** va **Groups**.
 
 1. Gateway yaratish
 ===================
 
-Gateway — foydalanuvchilar ulanadigan kirish nuqtasi. **Gateways** tabida
-**New Gateway** tugmasini bosing va quyidagilarni to'ldiring.
+Gateway — foydalanuvchilar ulanadigan kirish nuqtasi. **Gateways** jadvalida
+nom, server sertifikati, manzillar hovuzi (**Pool**), DNS, rejim (**Mode**),
+holat va **Enabled** ustunlari ko'rsatiladi.
 
-Asosiy maydonlar
-----------------
+**New Gateway** tugmasini bosing:
+
+.. image:: /_static/img/ra_gw_add.png
+   :alt: Yangi RA gateway yaratish
+   :align: center
+   :width: 100%
 
 .. list-table::
    :header-rows: 1
@@ -44,85 +39,85 @@ Asosiy maydonlar
 
    * - Maydon
      - Tavsifi
-   * - **Name**
+   * - **Name** \*
      - Gateway nomi (masalan, ``ra-main``).
-   * - **Server certificate**
-     - Gateway o'zini tasdiqlaydigan server sertifikati (PKI'dan tanlanadi;
-       imzolagan CA avtomatik biriktiriladi). Qarang: :doc:`/vpn/authorities`.
-   * - **Virtual-IP pool**
-     - Ulangan mijozlarga beriladigan ichki IP manzillar diapazoni, CIDR
-       ko'rinishida (masalan, ``10.10.10.0/24``).
    * - **Route mode**
-     - **Split-tunnel** — faqat ko'rsatilgan ichki tarmoqlarga trafik VPN
-       orqali ketadi (standart). **Full-tunnel** — mijozning butun trafigi VPN
-       orqali o'tadi.
+     - **Split-tunnel** — faqat ichki tarmoqlarga trafik VPN orqali ketadi.
+       **Full-tunnel** — mijozning butun trafigi VPN orqali o'tadi.
+   * - **Enabled**
+     - Gateway'ni yoqish.
+   * - **Public address**
+     - Mijozlar ulanadigan domen yoki IP (masalan, ``vpn.example.uz``).
+       Yuklab olinadigan mijoz paketlariga yoziladi.
+   * - **Listen interface**
+     - IKE tinglovchi WAN interfeysi. ``Any WAN (recommended)`` — barcha WAN.
+   * - **Server certificate** \*
+     - PKI'dagi server sertifikati. Imzolagan CA va IKE ID avtomatik
+       biriktiriladi. Qarang: :doc:`/vpn/authorities`.
+   * - **Virtual-IP pool** \*
+     - Ulangan mijozlarga beriladigan manzillar diapazoni (CIDR, masalan
+       ``10.10.111.0/24``).
+   * - **DNS servers**
+     - Mijozlarga beriladigan DNS (vergul bilan). **Cloudflare**, **Google**,
+       **Quad9** tezkor tugmalari mavjud.
+   * - **Reachable LAN/DMZ interfaces**
+     - Mijozlar kira oladigan ichki interfeyslar. Ularning tarmoqlari
+       split-tunnel marshrutlari sifatida avtomatik yuboriladi (full-tunnel
+       rejimida e'tiborga olinmaydi).
+   * - **Crypto profile**
+     - ``Recommended (use VPN Settings defaults)`` — global sozlamalar
+       (deyarli barcha holatlar uchun mos) yoki boshqa profil/Custom.
 
-Qo'shimcha maydonlar
---------------------
-
-- **Public address** — mijozlar ulanadigan tashqi manzil yoki domen nomi
-  (masalan, ``vpn.example.com``). Mijoz konfiguratsiyasiga yoziladi.
-- **Listen interface** — IKE tinglovchi aniq WAN interfeysi (bo'sh qoldirilsa,
-  barcha WAN interfeyslari).
-- **DNS servers** — mijozlarga beriladigan DNS manzillari (Cloudflare, Google,
-  Quad9 uchun tezkor tugmalar mavjud).
-- **Reachable LAN/DMZ interfaces** — mijozlar kira oladigan ichki interfeyslar;
-  split-tunnel rejimida ularning tarmoqlari mijozga marshrut sifatida
-  yuboriladi.
-- **Crypto profile** — shifrlash to'plami. Standart "Recommended" qiymati
-  global sozlamalardan (:doc:`/vpn/settings`) olinadi; kerak bo'lsa
-  "Custom" orqali IKE/ESP proposal va vaqtlarni qo'lda kiriting.
-
-Saqlangach, gateway jadvalidagi **Enabled** ustuni orqali uni yoqing.
+**Show advanced** qo'shimcha parametrlarni ochadi. **Create** tugmasini
+bosing.
 
 2. Guruhlar (Groups)
 ====================
 
-Guruhlar foydalanuvchilarni birlashtiradi va ularga umumiy siyosat beradi.
-**Groups** tabida **New Group** tugmasini bosib quyidagilarni belgilang:
+.. image:: /_static/img/ra_groups.png
+   :alt: RA guruhlari
+   :align: center
+   :width: 100%
 
-.. list-table::
-   :header-rows: 1
-   :widths: 30 70
-
-   * - Maydon
-     - Tavsifi
-   * - **Name**
-     - Guruh nomi (masalan, ``developers``).
-   * - **Route mode**
-     - Split-tunnel yoki full-tunnel.
-   * - **Allowed subnets**
-     - Guruh a'zolari kira oladigan ichki tarmoqlar (har qatorda bitta CIDR).
-   * - **Allowed protocols**
-     - Ruxsat etilgan protokol/portlar (masalan, ``tcp/443, udp/53, icmp,
-       any``).
-   * - **Idle timeout (s)**
-     - Faolsizlikdan so'ng sessiyani uzish vaqti (0 — cheksiz).
-   * - **Max concurrent**
-     - Bir a'zo uchun bir vaqtdagi maksimal sessiyalar soni (0 — cheksiz).
+Guruhlar ruxsat etilgan tarmoqlar va protokollarni birlashtiradi — ularni
+ko'p foydalanuvchilarga bir vaqtda qo'llash mumkin. Jadval ustunlari:
+**Name**, **Members**, **Subnets**, **Protocols**, **Mode**. Yangi guruh uchun
+**New Group** tugmasini bosing va nom, rejim (split/full), ruxsat etilgan
+tarmoqlar va protokollarni belgilang.
 
 3. Foydalanuvchilar (Users)
 ===========================
 
-**Users** tabida **New User** tugmasini bosing:
+.. image:: /_static/img/ra_users.png
+   :alt: RA foydalanuvchilari
+   :align: center
+   :width: 100%
 
-- **Username** — kirish nomi (yaratilgandan keyin o'zgartirib bo'lmaydi).
-- **Password** — parol (kamida 8 belgi; **Generate** tugmasi bilan kuchli
-  parol yaratish mumkin).
-- **Group** — foydalanuvchi qaysi guruhga tegishli (ixtiyoriy).
-- **Gateway** — qaysi gateway'ga biriktirilishi (ixtiyoriy; bo'sh qoldirilsa,
-  birinchi yoqilgan gateway).
+Jadvalda **Username**, **Group**, **Gateway**, **Expires** (amal qilish
+muddati) va **Status** ko'rsatiladi; ro'yxatni guruh bo'yicha filtrlash
+mumkin. **New User** tugmasini bosing:
 
-Qo'shimcha (overrides) bo'limida bu foydalanuvchi uchun **Static virtual IP**,
-**Expires at** (amal qilish muddati) hamda ruxsat etilgan tarmoq/protokollarni
-alohida belgilash mumkin.
+.. image:: /_static/img/ra_user_add.png
+   :alt: Yangi RA foydalanuvchisi
+   :align: center
+   :width: 100%
 
-Ulanish konfiguratsiyasini tarqatish
-====================================
+- **Username** \* — kirish nomi (yaratilgandan keyin o'zgartirib bo'lmaydi).
+- **Password** \* — kamida 8 belgi; **Generate** tugmasi kuchli tasodifiy
+  parol yaratadi.
+- **Group** — guruh (``No group`` — gateway standartlari qo'llaniladi).
+- **Gateway** — foydalanuvchini aniq gateway'ga biriktirish (to'g'ri mijoz
+  paketi yaratilishi uchun). ``Any`` — birinchi yoqilgan gateway.
+- **Advanced (overrides)** — shu foydalanuvchi uchun statik virtual IP,
+  amal qilish muddati, ruxsat etilgan tarmoq/protokollarni alohida belgilash.
 
-Har bir foydalanuvchi yonidagi **yuklab olish** tugmasi orqali uning qurilmasi
-uchun tayyor konfiguratsiya faylini olasiz. Platforma bo'yicha to'rt format
-mavjud:
+**Create** tugmasini bosing.
+
+Mijoz konfiguratsiyasini tarqatish
+==================================
+
+Foydalanuvchi qatoridagi **yuklab olish** tugmasi orqali uning qurilmasi uchun
+tayyor konfiguratsiya paketini olasiz:
 
 .. list-table::
    :header-rows: 1
@@ -133,26 +128,25 @@ mavjud:
    * - **iOS / macOS**
      - ``.mobileconfig`` — avtomatik o'rnatiladigan profil.
    * - **Windows**
-     - ``.zip`` — sozlash skripti va mijoz sertifikati (``.pfx``).
+     - ``.zip`` — sozlash skripti va mijoz sertifikati.
    * - **Linux**
      - ``.zip`` — ``swanctl.conf`` parchasi va sertifikat.
    * - **Android**
      - ``.sswan`` — strongSwan ilovasi uchun profil.
 
-Har bir yuklab olishda mijoz uchun yangi sertifikat yaratiladi va uning
-``.p12`` paroli ko'rsatiladi. Faylni foydalanuvchiga **xavfsiz** yo'l bilan
-yetkazing.
+Faylni foydalanuvchiga **xavfsiz** yo'l bilan yetkazing.
 
 Boshqa amallar
 ==============
 
-Foydalanuvchi qatorida quyidagi amallar mavjud: tahrirlash, **parolni
-yangilash** (rotate), yoqish/o'chirish va o'chirish. Faol sessiyalarni
-:doc:`/vpn/overview` (VPN Dashboard) sahifasida kuzatish va kerak bo'lsa uzish
-mumkin.
+Foydalanuvchi qatorida tahrirlash, parolni yangilash (**Rotate**),
+yoqish/o'chirish va o'chirish amallari mavjud. Faol sessiyalarni
+:doc:`/vpn/overview` sahifasida kuzatish va kerak bo'lsa uzish mumkin.
 
 .. note::
 
-   Foydalanuvchi parolini yangilasangiz yoki hisobini o'chirsangiz, uning faol
-   sessiyasini ham uzishni unutmang — aks holda u keyingi qayta ulanishigacha
-   tarmoqda qoladi.
+   VPN mijozlari trafigi ham firewall qoidalariga bo'ysunadi. Masalan,
+   VPN hovuzi (``10.10.111.0/24``) uchun ma'lum manzillarga kirishni
+   :doc:`/policies/acl` da cheklash mumkin. Foydalanuvchi parolini
+   yangilasangiz yoki hisobini o'chirsangiz, uning faol sessiyasini ham
+   uzing.

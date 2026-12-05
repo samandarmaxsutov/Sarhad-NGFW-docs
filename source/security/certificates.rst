@@ -2,67 +2,83 @@
 Tekshiruv sertifikatlari (Inspection Certificates)
 ==================================================
 
-Bu sahifa TLS trafigini tekshirish (:doc:`/security/tls-interception`) uchun
-ishlatiladigan CA sertifikatlarini boshqaradi. Sertifikat yaratiladi (yoki
-yuklanadi) va LAN interfeyslariga biriktiriladi (attach). Bu bo'limga o'tish
-uchun chap menyudan **Security → Inspection Certificates** bo'limini tanlang
+Bu sahifa TLS trafigini tekshirish (:doc:`/security/tls-interception`) va
+DNS blok sahifasi uchun ishlatiladigan CA sertifikatlarini boshqaradi.
+Sertifikat yaratiladi (yoki yuklanadi) va interfeyslarga biriktiriladi.
+Bu bo'limga o'tish uchun chap menyudan
+**Security Profiles → Inspection Certificates** bo'limini tanlang
 (``/certificates``).
 
-.. image:: ../_static/certs.png
+.. image:: /_static/img/certificates.png
    :alt: Tekshiruv sertifikatlari sahifasi
    :align: center
    :width: 100%
-
-Asosiy tushunchalar
-===================
-
-- **CA (Certificate Authority)** — sertifikat beruvchi markaz. CA boshqa
-  sertifikatlarni imzolaydi va ularning haqiqiyligini kafolatlaydi.
-- **CRL (Certificate Revocation List)** — bekor qilingan sertifikatlar ro'yxati.
 
 .. note::
 
    VPN ulanishlari uchun CA va server/mijoz sertifikatlari alohida sahifada
    boshqariladi (qarang: :doc:`/vpn/authorities`).
 
-Sertifikatlar ro'yxatida har biri uchun **Name** (nom), **Subject (CN)**,
-**Valid until** (amal qilish muddati) va **Attached to** (qaysi interfeyslarga
-biriktirilgani) ko'rsatiladi.
+**Certificates** jadvalida har bir sertifikat uchun **Name**,
+**Subject (CN)**, **Valid until** (amal qilish muddati) va **Attached to**
+(qaysi interfeyslarga biriktirilgani) ko'rsatiladi.
 
 1-qadam: Sertifikat yaratish yoki yuklash
 =========================================
 
-**Add certificate** tugmasini bosing. Sertifikatni ikki usulda olish mumkin:
+Yangi CA yaratish
+-----------------
 
-- **Yangi CA yaratish (Generate)** — tizim yangi CA sertifikatini o'zi yaratadi.
-- **Mavjud CA'ni yuklash (Upload CA bundle)** — tayyor sertifikatni yuklang:
+**Add certificate** tugmasini bosing:
 
-  - **Certificate name** — sertifikatga nom bering.
-  - **PEM file** — PEM formatidagi sertifikat faylini tanlang.
-  - **Upload** tugmasini bosing.
-
-.. image:: ../_static/cert_create.png
-   :alt: Sertifikat yaratish / yuklash oynasi
+.. image:: /_static/img/cert_add.png
+   :alt: Sertifikat yaratish oynasi
    :align: center
    :width: 100%
 
-2-qadam: Sertifikatni interfeyslarga biriktirish (Attach)
-=========================================================
+- **Name** \* — sertifikat nomi.
+- **Common Name (CN)** \* — sertifikat egasining nomi (masalan,
+  ``Sarhad Inspection CA``).
+- **Country** (2 harf), **State / Province**, **Locality**,
+  **Organization**, **Organizational Unit** — ixtiyoriy ma'lumotlar.
+- **Validity (days)** — amal qilish muddati (kunlarda).
 
-Sertifikat yaratilgandan so'ng uni tekshiriladigan LAN interfeyslariga
-biriktirish kerak. **Attach certificate to LAN interfaces** bo'limida:
+**Create** tugmasini bosing.
 
-1. **Interface** — sertifikat biriktiriladigan interfeysni tanlang.
-2. **Certificate** — biriktiriladigan sertifikatni tanlang.
-3. Biriktirishni tasdiqlang.
+Mavjud CA'ni yuklash
+--------------------
 
-Biriktirilgan interfeyslar ro'yxatdagi **Attached to** ustunida ko'rinadi.
-Endi shu interfeyslardan o'tuvchi TLS trafigi tekshiriladi.
+**Upload CA bundle** bo'limida:
+
+1. **Certificate name** — nom bering.
+2. **PEM file (certificate + private key)** — sertifikat va maxfiy kalitni
+   o'z ichiga olgan PEM faylni tanlang.
+3. **Upload** tugmasini bosing.
+
+Mijozlar uchun CA yaratish va yuklash bo'yicha qo'llanma
+**How to create and upload a CA (for clients)** havolasida keltirilgan.
+
+2-qadam: Sertifikatni interfeyslarga biriktirish
+================================================
+
+**Attach certificate to LAN interfaces** jadvalida har bir interfeys
+(masalan, ``LAN``, ``ipsec0``) uchun ro'yxatdan kerakli sertifikatni tanlang
+(``— None —`` — biriktirilmagan) va **Save attachments** tugmasini bosing.
+
+Biriktirilgan interfeyslar yuqoridagi jadvalning **Attached to** ustunida
+ko'rinadi.
 
 3-qadam: CA'ni mijoz qurilmalariga o'rnatish
 ============================================
 
-Tekshiruv ishlashi uchun CA sertifikatining **ochiq qismini** (faqat ommaviy
-sertifikat, maxfiy kalitni emas) barcha mijoz qurilmalariga
-**ishonchli (trusted)** sifatida o'rnating. Aks holda foydalanuvchilar brauzerda
-sertifikat xatoliklarini ko'radi.
+Tekshiruv ishlashi uchun CA sertifikatining **ochiq qismini** (maxfiy kalitni
+emas!) barcha mijoz qurilmalariga **ishonchli (trusted)** sifatida o'rnating.
+Aks holda foydalanuvchilar brauzerda sertifikat xatoliklarini ko'radi.
+Domen tarmog'ida buni guruh siyosati (Group Policy) orqali barcha
+kompyuterlarga tarqatish qulay.
+
+.. warning::
+
+   CA'ning maxfiy kaliti juda muhim: u tushib qolsa, tajovuzkor sizning
+   foydalanuvchilaringiz uchun ishonchli soxta sertifikatlar yarata oladi.
+   PEM faylni xavfsiz saqlang va uni hech kimga yubormang.

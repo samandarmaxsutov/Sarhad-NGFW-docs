@@ -3,9 +3,14 @@ Tarmoq interfeyslarini sozlash va boshqarish
 ===============================================================
 
 Bu bo'limda Sarhad NGFW tizimida tarmoq interfeyslarini ko'rish, sozlash
-va boshqarish bo'yicha to'liq qo'llanma keltirilgan. Interfeyslar bo'limiga
+va boshqarish bo'yicha qo'llanma keltirilgan. Interfeyslar bo'limiga
 o'tish uchun chap menyudagi **Network → Interfaces** bo'limini tanlang
 (``/interfaces``).
+
+.. image:: /_static/img/interfaces.png
+   :alt: Interfeyslar ro'yxati
+   :align: center
+   :width: 100%
 
 Umumiy ma'lumot
 ===============
@@ -13,23 +18,52 @@ Umumiy ma'lumot
 Sarhad NGFW ikki turdagi tarmoq interfeyslarini boshqaradi:
 
 - **MGMT (boshqaruv) interfeysi** — tizimni boshqarish uchun ajratilgan
-  interfeys. Boshqaruv veb-paneli (``https://<ip>:8443``) aynan shu interfeys
-  orqali ochiladi. Bu interfeys himoyalangan: uni ma'lumotlar interfeysiga
-  aylantirib bo'lmaydi, shu sababli boshqaruv aloqasi hech qachon uzilmaydi.
+  interfeys (masalan, ``ens34``). Boshqaruv veb-paneli
+  (``https://<ip>:8443``) aynan shu interfeys orqali ochiladi. Bu interfeys
+  himoyalangan va ma'lumotlar trafigini tashimaydi, shu sababli boshqaruv
+  aloqasi uzilmaydi.
 
-- **Ma'lumotlar interfeyslari** — tarmoq trafigini tashuvchi interfeyslar.
-  Tarmoq trafigi aynan shu interfeyslar orqali filtrlanadi, marshrutlanadi va
-  himoyalanadi.
+- **Ma'lumotlar interfeyslari** — tarmoq trafigini tashuvchi interfeyslar
+  (masalan, ``WAN``, ``LAN``). Trafik aynan shu interfeyslar orqali
+  filtrlanadi, marshrutlanadi va himoyalanadi. ``ipsec0`` — VPN tunnellari
+  uchun tizim tomonidan yaratiladigan maxsus interfeys.
 
-.. image:: ../_static/interfaces.png
-   :alt: Interfeyslar ro'yxati
-   :align: center
-   :width: 100%
+Interfeyslar jadvali
+====================
 
-Interfeys zonalari (rollari)
-============================
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
 
-Har bir ma'lumotlar interfeysiga **zona (rol)** tayinlanadi. Zona interfeysning
+   * - Ustun
+     - Tavsifi
+   * - **Interface**
+     - Interfeys nomi (taxallusi) va tizimdagi indeks raqami.
+   * - **Type**
+     - Interfeys turi: ``PHYSICAL``, ``VMXNET3``, ``VLAN`` va h.k.
+   * - **Zone**
+     - Tayinlangan zona: ``WAN``, ``LAN``, ``DMZ``, ``MGMT`` yoki
+       ``UNDEFINED``.
+   * - **VLAN ID**
+     - VLAN interfeysi uchun 802.1Q tegi.
+   * - **Ref**
+     - Bu interfeysdan foydalanayotgan obyektlar (qoidalar, NAT, DHCP va
+       h.k.) soni.
+   * - **MAC / MTU**
+     - Interfeysning MAC manzili va MTU qiymati.
+   * - **IP Mode**
+     - ``STATIC`` (qo'lda berilgan) yoki ``DHCP`` (avtomatik olingan).
+   * - **IP Addresses**
+     - Interfeys IP manzil(lar)i. **×** belgisi manzilni olib tashlaydi.
+   * - **Status**
+     - ``UP`` (faol) yoki ``DOWN`` (o'chiq).
+   * - **Actions**
+     - Interfeysni tahrirlash (**Edit**).
+
+Interfeys zonalari
+==================
+
+Har bir ma'lumotlar interfeysiga **zona** tayinlanadi. Zona interfeysning
 xavfsizlik darajasini va unga avtomatik qo'llaniladigan qoidalarni belgilaydi:
 
 .. list-table::
@@ -39,120 +73,97 @@ xavfsizlik darajasini va unga avtomatik qo'llaniladigan qoidalarni belgilaydi:
    * - Zona
      - Tavsifi
    * - **WAN**
-     - Tashqi (internet) tomonga ulangan interfeys. Eng past ishonch darajasiga
-       ega. Odatda NAT va kiruvchi trafikni cheklash shu interfeysga qo'llaniladi.
+     - Tashqi (internet) tomonga ulangan interfeys. WAN orqali chiquvchi
+       trafik uchun manba NAT avtomatik qo'llaniladi.
    * - **LAN**
-     - Ichki (lokal) tarmoq interfeysi. Yuqori ishonch darajasiga ega ishonchli
-       foydalanuvchilar tarmog'i.
+     - Ichki (lokal) tarmoq interfeysi — ishonchli foydalanuvchilar tarmog'i.
    * - **DMZ**
-     - Demilitarizatsiya zonasi — tashqaridan ko'rinadigan serverlar (veb,
-       pochta) uchun oraliq xavfsizlik zonasi.
-   * - **MGMT**
-     - Boshqaruv interfeysi. Faqat tizimni boshqarish uchun ishlatiladi.
+     - Tashqaridan ko'rinadigan serverlar (veb, pochta) uchun oraliq zona.
+   * - **UNDEFINED**
+     - Zona tayinlanmagan interfeys.
 
-Zonalar o'rtasidagi trafik uchun tizim asosiy ruxsat/taqiq qoidalarini
-(zone ACL) avtomatik yaratadi. Masalan, LAN'dan WAN'ga chiquvchi trafik
-odatda ruxsat etiladi, WAN'dan LAN'ga kiruvchi trafik esa standart holatda
-bloklanadi.
+Zonalar asosida tizim **built-in zone rules** ni avtomatik yaratadi
+(masalan, LAN'dan internetga chiqishga ruxsat, WAN'dan kutilmagan kiruvchi
+trafikni bloklash). Qarang: :doc:`/policies/acl`.
 
-Interfeyslar ro'yxatini ko'rish
-===============================
+Interfeysni tahrirlash
+======================
 
-Interfeyslar sahifasida har bir interfeys uchun quyidagi ma'lumotlar
-ko'rsatiladi:
+Interfeys qatoridagi **Edit** (qalam) tugmasini bosing — o'ng tomonda
+**Edit Interface** paneli ochiladi.
 
-- Interfeys nomi (masalan, ``GigabitEthernet0/8/0``) va foydalanuvchi bergan
-  taxallus (alias).
-- Holati: **UP** (faol) yoki **DOWN** (o'chiq).
-- Tayinlangan zona (WAN/LAN/DMZ/MGMT).
-- IP manzil(lar)i va tarmoq niqobi (subnet mask).
-- MAC manzili va interfeys turi.
-- Real vaqtdagi statistika: qabul qilingan (RX) va yuborilgan (TX) baytlar,
-  paketlar va tashlab yuborilgan (drop) paketlar soni.
-
-Statistika har soniyada avtomatik yangilanib turadi.
-
-Interfeysni sozlash
-===================
-
-Interfeysni sozlash uchun ro'yxatdagi kerakli interfeys qatorini **ikki marta
-bosing (double-click)** — interfeysning sozlash oynasi ochiladi.
-
-.. image:: ../_static/interface_config.png
-   :alt: Interfeysni sozlash oynasi
+.. image:: /_static/img/interface_edit.png
+   :alt: Interfeysni tahrirlash paneli
    :align: center
    :width: 100%
 
-Sozlash oynasida quyidagi parametrlarni o'zgartirishingiz mumkin:
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
-Zonani tayinlash
-----------------
+   * - Maydon
+     - Tavsifi
+   * - **Interface Name**
+     - Interfeysga eslab qolish oson nom (masalan, ``LAN``). Nom yonidagi
+       **Save** tugmasi bilan alohida saqlanadi.
+   * - **MAC Address**
+     - Interfeysning MAC manzili (kerak bo'lsa o'zgartiriladi).
+   * - **Zone**
+     - ``UNDEFINED``, ``WAN``, ``LAN`` yoki ``DMZ``.
+   * - **Admin Up**
+     - Interfeysni yoqish/o'chirish.
+   * - **Use DHCP**
+     - Yoqilsa, interfeys manzilni tashqi DHCP serverdan oladi (odatda WAN
+       uchun).
+   * - **Preferred WAN egress**
+     - Bir nechta WAN bo'lganda bu zonaning internetga chiquvchi trafigini
+       bitta WAN'ga biriktirish. ``Auto (FIB / ECMP)`` — marshrutlash
+       jadvaliga ko'ra. Ichki (LAN/DMZ) trafik odatdagidek marshrutlanadi.
+   * - **DHCP Server**
+     - Shu interfeys uchun DHCP serverni yoqish va manzillar diapazonini
+       (**Address range**) belgilash. Batafsil: :doc:`/network/dhcp`.
+   * - **IP manzillar**
+     - O'ng tomondagi maydonga statik manzilni CIDR ko'rinishida kiriting
+       (masalan, ``192.168.51.1/24``) va **Add** ni bosing. Bir interfeysga
+       bir nechta manzil berish mumkin.
+   * - **References**
+     - Bu interfeysdan foydalanayotgan obyektlar ro'yxati.
 
-Interfeysga WAN, LAN yoki DMZ zonasini tanlang. Zona o'zgarganda tizim
-shu interfeysga tegishli avtomatik xavfsizlik qoidalarini qaytadan hisoblaydi.
+O'zgarishlarni kuchga kiritish uchun **Apply** tugmasini bosing; **Close**
+— panelni yopadi.
 
-IP manzilni sozlash
--------------------
+.. note::
 
-Interfeysga manzil ikki usulda beriladi:
-
-- **Statik IP** — qo'lda kiritilgan IP manzil va niqob (masalan,
-  ``192.168.10.1/24``). Bir interfeysga bir nechta IP manzil qo'shish mumkin.
-
-- **DHCP mijozi (DHCP client)** — interfeys manzilni tashqi DHCP serverdan
-  avtomatik oladi. Odatda WAN interfeysi internet-provayderdan manzil olishi
-  uchun ishlatiladi.
-
-IP manzilni kiritib, **Saqlash (Save)** tugmasini bosing.
-
-Interfeys holatini boshqarish
------------------------------
-
-Interfeysni **UP** (yoqilgan) yoki **DOWN** (o'chirilgan) holatiga
-o'tkazishingiz mumkin. Texnik xizmat ko'rsatish paytida interfeysni vaqtincha
-o'chirib qo'yish qulay.
-
-Taxallus (alias) berish
------------------------
-
-Har bir interfeysga eslab qolish oson bo'lgan nom berishingiz mumkin
-(masalan, ``Internet-WAN`` yoki ``Ofis-LAN``). Bu nom barcha sahifalarda
-ko'rsatiladi va tizim qayta ishga tushganidan keyin ham saqlanib qoladi.
+   Tarmoq sozlamalari o'zgartirilgach, tizim o'zgarishni tasdiqlashni
+   so'raydi (**Keep** / **Revert now**). Agar o'zgarish boshqaruv aloqasini
+   uzib qo'ysa va siz tasdiqlay olmasangiz, sozlama belgilangan vaqtdan so'ng
+   avtomatik ravishda avvalgi holatga qaytariladi.
 
 VLAN qo'shish
 =============
 
-VLAN (Virtual LAN, 802.1Q) bir fizik interfeysni bir nechta mantiqiy tarmoqqa
-bo'lish imkonini beradi. VLAN qo'shish uchun **VLAN qo'shish (Add VLAN)**
-tugmasini bosing.
+VLAN (802.1Q) bir fizik interfeysni bir nechta mantiqiy tarmoqqa bo'lish
+imkonini beradi. **Add Interface** tugmasini bosing — **Create VLAN** oynasi
+ochiladi.
 
-.. image:: ../_static/add_vlan.png
-   :alt: VLAN qo'shish oynasi
+.. image:: /_static/img/interface_add.png
+   :alt: VLAN yaratish oynasi
    :align: center
    :width: 100%
 
-Quyidagi maydonlarni to'ldiring:
+- **Parent Interface** — VLAN qaysi interfeys ustida yaratilishi.
+- **VLAN ID** — 1 dan 4094 gacha tartib raqami (masalan, ``100``).
+- **Name (optional)** — VLAN interfeysi nomi.
 
-- **Asosiy interfeys (Parent interface)** — VLAN qaysi fizik interfeys ustida
-  yaratilishini tanlang.
-- **VLAN ID** — 1 dan 4094 gacha bo'lgan tartib raqami (masalan, ``100``).
-- **IP manzil** — VLAN interfeysining manzili (ixtiyoriy).
-
-VLAN yaratilgach, u alohida interfeys sifatida ro'yxatda paydo bo'ladi
-va unga zona hamda qoidalar tayinlanishi mumkin.
-
-Muhim eslatmalar
-================
+**Create** tugmasini bosing. VLAN alohida interfeys sifatida ro'yxatda paydo
+bo'ladi; uni tahrirlab zona va IP manzil bering. Kerak bo'lmay qolgan VLAN'ni
+tahrirlash panelidagi **Delete VLAN** tugmasi bilan o'chirish mumkin
+(avval **References** bo'limida undan foydalanayotgan obyektlar yo'qligini
+tekshiring).
 
 .. note::
 
-   Boshqaruv (MGMT) interfeysini o'zgartirishda ehtiyot bo'ling. Agar boshqaruv
-   interfeysining IP manzili noto'g'ri o'zgartirilsa, veb-panelga ulanish
-   yo'qolishi mumkin. Bunday holatda fizik konsol (tty1) orqali IP manzilni
-   qayta sozlash kerak bo'ladi.
-
-.. tip::
-
-   Barcha o'zgarishlarni kiritgandan so'ng yuqori paneldagi **Konfiguratsiyani
-   saqlash** tugmasini bosing — shunda sozlamalar tizim qayta ishga
-   tushganidan keyin ham saqlanib qoladi.
+   Boshqaruv (MGMT) interfeysining manzili noto'g'ri o'zgartirilsa,
+   veb-panelga ulanish yo'qolishi mumkin. Bunday holatda fizik konsoldagi
+   **Sarhad-Guard Console** menyusi orqali IP manzilni qayta sozlang
+   (qarang: :doc:`/overview`).

@@ -3,133 +3,91 @@ Hujumlarni aniqlash va oldini olish (IDS/IPS)
 ==================================================
 
 Sarhad NGFW tarmoqdagi shubhali va zararli faoliyatni aniqlash hamda oldini
-olish uchun o'rnatilgan IDS/IPS tizimidan foydalanadi. Tizim **Snort** dvigateli
-asosida ishlaydi, shuning uchun maxsus qoidalar Snort sintaksisida yoziladi.
-Ushbu bo'limga o'tish uchun chap menyudan **Security → Intrusion Prevention**
-bo'limini tanlang (``/intrusion-prevention``).
+olish uchun o'rnatilgan IDS/IPS tizimidan foydalanadi. Tizim **Snort**
+dvigateli asosida ishlaydi, shuning uchun maxsus qoidalar Snort sintaksisida
+yoziladi. Ushbu bo'limga o'tish uchun chap menyudan
+**Security Profiles → IDS / IPS** bo'limini tanlang
+(``/intrusion-prevention``).
+
+.. image:: /_static/img/intrusion_prevention.png
+   :alt: IDS/IPS sahifasi
+   :align: center
+   :width: 100%
 
 Asosiy tushunchalar
 ===================
 
-- **IDS (Intrusion Detection System)** — hujumlarni *aniqlaydi* va ogohlantirish
-  (alert) yaratadi, lekin trafikni to'xtatmaydi.
+- **IDS (Intrusion Detection System)** — hujumlarni *aniqlaydi* va
+  ogohlantirish (alert) yaratadi, lekin trafikni to'xtatmaydi.
 - **IPS (Intrusion Prevention System)** — hujumlarni aniqlash bilan birga
   zararli trafikni *to'xtatadi* (bloklaydi).
 
-Tizim tarmoq paketlarini maxsus **qoidalar (rules)** to'plami bilan
-solishtiradi. Agar paket biror qoidaga (masalan, ma'lum bir virus yoki hujum
-imzosiga) mos kelsa, tizim ogohlantirish yaratadi yoki paketni bloklaydi.
+Tizim tarmoq paketlarini **qoidalar (rules)** to'plami bilan solishtiradi.
+Paket biror hujum imzosiga mos kelsa, tizim ogohlantirish yaratadi yoki
+paketni bloklaydi.
 
-Sahifa uch tabdan iborat: **Settings** (sozlash), **Rules** (qoidalar manbalari)
-va **Alerts** (ogohlantirishlar). Yuqorida xizmatni boshqarish tugmalari
-(**Start**, **Stop**, **Restart**) joylashgan.
+Holat paneli
+============
 
-.. tip::
+Sahifa yuqorisida himoya holati ko'rsatiladi:
 
-   Agar kiritilgan o'zgarishlar darhol ko'rinmasa, sahifaning yuqori
-   burchagidagi **Refresh** tugmasini bosing.
-
-Settings tabi — yoqish va sozlash
-=================================
-
-.. image:: ../_static/idps_start.png
-   :alt: IDS/IPS ni yoqish va sozlash
-   :align: center
-   :width: 100%
-
-Tekshiriladigan interfeyslar
-----------------------------
-
-**Interfaces** bo'limida IDS/IPS qaysi interfeyslar trafigini tekshirishi
-belgilanadi. Kerakli interfeysni tanlab, **Add** tugmasi bilan qo'shing.
-Tekshiruv faqat shu interfeyslarga qo'llaniladi.
-
-Tekshiruv siyosati
-------------------
-
-- **Inspection policy** — tekshiruv qat'iyligi darajasi.
-- **Detection effort** — aniqlash chuqurligi (yuqori daraja ko'proq tahdidni
-  topadi, biroq ko'proq resurs talab qiladi).
-
-Advanced — HOME tarmog'i (network scope)
-----------------------------------------
-
-**Advanced** bo'limida himoyalanadigan ichki tarmoq (HOME network) belgilanadi.
-Tizim tanlangan interfeyslar asosida mos tarmoqni avtomatik **taklif qiladi**:
-
-1. Taklif qilingan qiymatni qo'llash uchun **Apply** tugmasini bosing
-   (yoki tarmoqni qo'lda kiriting, masalan ``192.168.0.0/16``).
-2. So'ngra **Save network scope** tugmasini bosib, tarmoq doirasini saqlang.
-
-To'g'ri belgilangan HOME tarmog'i tizimga "ichki" va "tashqi" trafikni farqlash
-imkonini beradi.
-
-Maxsus qoidalar (custom rules)
-------------------------------
-
-Tashqi manbalardan tashqari, o'zingizning maxsus qoidalaringizni Snort
-sintaksisida yozishingiz mumkin. Buni ikki usulda qilish mumkin:
-
-- **Quick add (namunaviy qoidalar)** — tayyor namunalar yordamida qoida tuzish.
-  Tayyor namunalardan birini tanlasangiz (masalan, ``SSH (22) log``,
-  ``DNS (53) log``, ``Block TCP port`` yoki QUIC trafigini bloklash), maydonlar
-  avtomatik to'ldiriladi. So'ngra quyidagilarni moslang:
-
-  - **Action** — ``Log (alert)`` (ogohlantirish), ``Drop`` (tashlab yuborish)
-    yoki ``Reject`` (rad etish).
-  - **Protocol** — TCP, UDP, ICMP yoki IP (any).
-  - **Source / Destination** — manba va manzil (yoki ``any``).
-  - **Dest port** — manzil porti.
-  - **Message** — qoida ishga tushganda yoziladigan izoh.
-
-  So'ng **Append to editor** tugmasini bosing — qoida quyidagi tahrirlagichga
-  qo'shiladi.
-
-- **Qo'lda yozish** — qoidalarni to'g'ridan-to'g'ri tahrirlagich (editor)
-  oynasiga Snort sintaksisida yozish.
-
-Qoidalarni yozib bo'lgach, **Save rules** tugmasini bosing. Faol qoidalarni
-qayta yuklash uchun **Reload active rules** tugmasidan foydalaning.
+- **Protection is on / off** — tekshiruv yoqilgan yoki o'chirilgan.
+  **Turn on** tugmasi himoyani yoqadi; yoqilgan holatda **Restart** tugmasi
+  dvigatelni qayta ishga tushiradi.
+- **Critical / High** — oxirgi davrdagi kritik va yuqori darajali hodisalar
+  soni.
+- **Events (24h)** — oxirgi 24 soatdagi hodisalar soni.
+- **Rules downloaded** — yuklab olingan qoidalar soni.
 
 .. important::
 
-   Maxsus qoidalar ishlashi uchun pastdagi **Additional rule packs** bo'limida
-   **local rules** (mahalliy qoidalar) yoqilgan bo'lishi shart. Aks holda siz
-   yozgan qoidalar qo'llanmaydi.
+   Tizim qayta yuklangandan so'ng IDS/IPS dvigateli avtomatik ishga
+   tushmaydi. Holatni tekshiring va kerak bo'lsa **Turn on** ni bosing.
+   Dvigatel to'xtab qolgani haqida :doc:`/system/diagnostics` sahifasi ham
+   ogohlantiradi.
 
-Rules tabi — qoidalar manbalari
-===============================
+Sahifa to'rt tabdan iborat: **Protection**, **Alerts**, **Rules** va
+**Advanced**.
 
-.. image:: ../_static/idps_rules.png
-   :alt: IDS/IPS qoidalar manbalari
-   :align: center
-   :width: 100%
+Protection tabi
+===============
 
-Bu tabda tayyor qoidalar to'plamlari (rule sources) yuklab olinadi va yangilab
-turiladi:
+Protected interfaces
+--------------------
 
-- **Community** — bepul, ochiq qoidalar to'plami (kalit talab qilmaydi).
-- **Talos** — kengaytirilgan qoidalar to'plami (obuna kaliti talab qilishi
-  mumkin; kalitni manba kartasidagi maydonga kiriting).
+IDS/IPS qaysi interfeyslar trafigini tekshirishini belgilang: ro'yxatdan
+interfeysni tanlab **Add** tugmasini bosing. Interfeysni olib tashlash uchun
+uning yorlig'idagi **×** ni bosing.
 
-Har bir manba uchun:
+Protection level
+----------------
 
-1. **Download** tugmasini bosib qoidalarni yuklab oling. Holat ko'rsatkichi
-   yuklangan qoidalar sonini (``N rules``) yoki ``Not downloaded`` ni ko'rsatadi.
-2. **Auto-update** tugmachasini yoqib, yangilanish oralig'ini (``Every 6h``,
-   ``12h`` yoki ``24h``) tanlang — shunda qoidalar muntazam avtomatik
-   yangilanib turadi.
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
 
-Alerts tabi — ogohlantirishlar
-==============================
+   * - Daraja
+     - Tavsifi
+   * - **Connectivity**
+     - Eng kam qoidalar, eng tez. Faqat aniq hujumlarni bloklaydi.
+   * - **Balanced**
+     - Ko'pchilik tarmoqlar uchun tavsiya etiladi.
+   * - **Security**
+     - Eng ko'p qoidalar. Ko'proq CPU talab qiladi va ba'zan zararsiz
+       trafikni ham shubhali deb belgilashi mumkin.
 
-.. image:: ../_static/idps_alerts.png
+Alerts tabi
+===========
+
+.. image:: /_static/img/ids_alerts.png
    :alt: IDS/IPS ogohlantirishlari
    :align: center
    :width: 100%
 
-**Alerts** tabida tizim aniqlagan barcha hodisalar jadval ko'rinishida
-ko'rsatiladi. Ustunlar:
+Aniqlangan hodisalar jadvali. Filtrlar: **Period** (oxirgi soat, 24 soat yoki
+barcha saqlanganlar), **Severity** (Critical, High, Medium), **Source**,
+**Destination**, **Protocol** (TCP, UDP, ICMP) va **Search**. Filtrlarni
+qo'llash uchun **Go** tugmasini bosing.
 
 .. list-table::
    :header-rows: 1
@@ -138,30 +96,97 @@ ko'rsatiladi. Ustunlar:
    * - Ustun
      - Tavsifi
    * - **Time**
-     - Hodisa sodir bo'lgan sana va vaqt.
-   * - **Pri**
-     - Muhimlik darajasi (priority). Raqam qancha kichik bo'lsa, tahdid shuncha
-       jiddiy.
+     - Hodisa sodir bo'lgan vaqt.
+   * - **Severity**
+     - Muhimlik darajasi.
    * - **ID**
-     - Ishga tushgan qoidaning identifikatori (signature ID / SID).
+     - Ishga tushgan qoida identifikatori (SID).
    * - **Proto**
-     - Hodisaga tegishli protokol (TCP, UDP, ICMP va h.k.).
-   * - **Source**
-     - Trafikning manba IP manzili (va porti) — hujum qayerdan kelgani.
-   * - **Destination**
-     - Trafikning manzil IP manzili (va porti) — nishon.
+     - Protokol.
+   * - **Source / Destination**
+     - Manba (hujum qayerdan) va manzil (nishon) IP va porti.
    * - **Action**
-     - Tizim bajargan amal: ``alert`` (ogohlantirish), ``drop`` (tashlangan)
-       yoki ``reject`` (rad etilgan).
+     - Tizim bajargan amal (ogohlantirish yoki bloklash).
    * - **Message**
-     - Hodisaning tavsifi — qaysi tahdid yoki holat aniqlangani.
+     - Hodisa tavsifi.
 
-Ogohlantirishlarni ko'rib chiqib, takror yoki noto'g'ri (false positive)
-qoidalarni sozlash orqali tizimni aniqlashtirib borish mumkin.
+Rules tabi
+==========
+
+.. image:: /_static/img/ids_rules.png
+   :alt: IDS/IPS qoidalari
+   :align: center
+   :width: 100%
+
+Rule Sources (qoidalar manbalari)
+---------------------------------
+
+- **Community Rules** (Cisco Talos, bepul) — ro'yxatdan o'tish talab
+  qilinmaydigan ochiq qoidalar to'plami.
+- **Talos LightSPD** (Cisco Talos) — obunachilar uchun kengaytirilgan to'plam.
+  **Oinkcode** (bepul ro'yxatdan o'tgan yoki pullik obuna kaliti) talab
+  qilinadi.
+
+Har bir manba uchun **Download** tugmasi qoidalarni yuklab oladi; kartada
+qoidalar soni va oxirgi yuklab olingan vaqt ko'rsatiladi. **Auto-update**
+yoqilsa, qoidalar tanlangan oraliqda (6, 12, 24, 48 soat yoki haftada bir)
+avtomatik yangilanadi va keyingi yangilanish vaqti ko'rsatiladi.
+
+Custom rules (maxsus qoidalar)
+------------------------------
+
+O'z qoidalaringizni Snort sintaksisida yozishingiz mumkin:
+
+- **Tezkor namunalar** — ``SSH (22) log``, ``DNS (53) log``,
+  ``Block TCP port``, ``ICMP log`` tugmalari maydonlarni avtomatik
+  to'ldiradi.
+- **Konstruktor** — quyidagilarni tanlang va **Append to editor** ni bosing:
+
+  - **Action** — ``Log (alert)``, ``Drop`` yoki ``Reject``.
+  - **Protocol** — TCP, UDP, ICMP yoki IP (any).
+  - **Source / Destination** — manba va manzil.
+  - **Dest port** — manzil porti.
+  - **Message** — qoida ishga tushganda yoziladigan izoh.
+
+- **Qo'lda yozish** — qoidalarni to'g'ridan-to'g'ri tahrirlagichga yozish.
+
+So'ng **Save rules** tugmasini bosing. Faol qoidalarni qayta yuklash uchun
+**Reload active rules** dan foydalaning.
+
+**Additional rule packs** bo'limida faol qoida paketlari (masalan,
+``local.rules``, ``talos-lightspd.rules``) va ulardagi qoidalar soni
+ko'rsatiladi.
+
+Advanced tabi
+=============
+
+.. image:: /_static/img/ids_advanced.png
+   :alt: IDS/IPS kengaytirilgan sozlamalari
+   :align: center
+   :width: 100%
+
+- **Trusted internal networks (HOME_NET)** — himoyalanadigan ichki tarmoqlar
+  (CIDR). Tizim himoyalangan interfeyslar asosida qiymatni taklif qiladi
+  (*Detected from attached interfaces*) — uni qabul qilish uchun **Apply**,
+  so'ng **Save** ni bosing.
+- **Rule Variables** — qoidalarda ishlatiladigan o'zgaruvchilar:
+
+  - *Network variables*: ``DNS_SERVERS``, ``SMTP_SERVERS``, ``HTTP_SERVERS``,
+    ``SQL_SERVERS``, ``TELNET_SERVERS``, ``SSH_SERVERS``, ``FTP_SERVERS``,
+    ``SIP_SERVERS``.
+  - *Port variables*: ``HTTP_PORTS``, ``SHELLCODE_PORTS``, ``ORACLE_PORTS``,
+    ``SSH_PORTS``, ``FTP_PORTS``, ``SIP_PORTS``, ``MAIL_PORTS``,
+    ``FILE_DATA_PORTS``, ``GTP_PORTS``.
+
+  O'zgarishlarni **Save variables** bilan saqlang; **Reset defaults** —
+  standart qiymatlarga qaytarish.
+
+To'g'ri belgilangan HOME_NET va server o'zgaruvchilari noto'g'ri
+ogohlantirishlar sonini kamaytiradi.
 
 .. note::
 
-   IPS rejimida (``Drop`` / ``Reject``) noto'g'ri sozlangan qoidalar haqiqiy
-   (zararsiz) trafikni ham bloklab qo'yishi mumkin. Shu sababli yangi
-   qoidalarni avval ``Log (alert)`` rejimida sinab ko'rib, ishonch hosil
-   qilgandan so'ng bloklash rejimiga o'tkazish tavsiya etiladi.
+   IPS rejimida (``Drop`` / ``Reject``) noto'g'ri sozlangan qoidalar zararsiz
+   trafikni ham bloklashi mumkin. Yangi qoidalarni avval ``Log (alert)``
+   rejimida sinab ko'rib, so'ng bloklash rejimiga o'tkazing. Barcha hodisalar
+   :doc:`/logs/logs` dagi **IDS/IPS Logs** jurnalida ham ko'rinadi.

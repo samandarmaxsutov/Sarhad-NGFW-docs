@@ -1,107 +1,128 @@
-==============================
-NAT (Manzil almashtirish)
-==============================
+=====================================
+Manzillarni almashtirish (NAT)
+=====================================
 
-NAT (Network Address Translation — tarmoq manzilini almashtirish) ichki
-tarmoqdagi xususiy IP manzillarni tashqi (ommaviy) IP manzilga aylantirish
-imkonini beradi. Bu bo'limga o'tish uchun chap menyudan **Network → NAT**
-bo'limini tanlang (``/nat``).
+NAT (Network Address Translation) ichki (xususiy) IP manzillarni tashqi
+(ommaviy) manzillarga va aksincha almashtiradi. Bu bo'limga o'tish uchun chap
+menyudan **Network → NAT** bo'limini tanlang (``/nat``).
 
-NAT sahifasi ikkita tabdan iborat:
+Sahifa to'rt tabdan iborat: **Source NAT**, **Destination NAT**,
+**Active Sessions** va **Timeouts**.
 
-- **NAT** — Source NAT holati va DNAT (port forwarding) qoidalarini sozlash.
-- **Active Sessions** — faol NAT ulanishlarini ko'rish va vaqt chegaralarini
-  (timeouts) sozlash.
+Source NAT (SNAT)
+=================
 
-NAT turlari
-===========
-
-Sarhad NGFW quyidagi NAT rejimlarini qo'llab-quvvatlaydi:
-
-- **Source NAT (SNAT)** — ichki tarmoqdan internetga chiquvchi trafikning
-  manba (source) manzilini WAN manziliga almashtiradi. Bu eng keng tarqalgan
-  rejim bo'lib, ichki foydalanuvchilar bitta ommaviy IP orqali internetga
-  chiqadi.
-- **Destination NAT (DNAT)** — tashqaridan kelgan trafikni ichki serverga
-  yo'naltiradi (port forwarding). Masalan, WAN'ning 443-portiga kelgan trafik
-  ichki veb-serverga uzatiladi.
-
-Interfeys rollari avtomatik aniqlanadi
-======================================
-
-NAT interfeys rollari (ichki/tashqi) qo'lda tanlanmaydi — ular har bir
-interfeysga berilgan zona asosida avtomatik belgilanadi:
-
-- **WAN** zonasi → tashqi (outside) interfeys.
-- **LAN** yoki **DMZ** zonasi → ichki (inside) interfeys.
-
-Shu sababli NAT'ni ishlatish uchun avval interfeyslarga to'g'ri zonani bering
-(qarang: :doc:`/network/interface`). Zona o'zgartirilsa, NAT rollari ham
-avtomatik yangilanadi.
-
-NAT tabi (Source NAT va DNAT)
-=============================
-
-.. image:: ../_static/dNAT.png
-   :alt: NAT sozlash tabi
+.. image:: /_static/img/nat.png
+   :alt: Source NAT tabi
    :align: center
    :width: 100%
 
-**Source NAT** bo'limida tizim ichki (LAN/DMZ) va tashqi (WAN) interfeyslarni
-hamda manzillar ro'yxatini (address pool) zonalar asosida avtomatik ko'rsatadi.
+WAN source NAT
+--------------
 
-**Static Mappings (DNAT / port forwarding)** bo'limida tashqaridan ichki
-serverga kirishni ochuvchi qoidalar yaratiladi:
+Har bir WAN interfeysi o'zi orqali chiquvchi trafikka manba NAT'ni
+**avtomatik** qo'llaydi — ichki mijozlar internetga WAN manzili ostida
+chiqadi. Alohida qoida yaratish shart emas. **Interfaces** jadvalida har bir
+WAN uchun:
 
-1. **New Mapping** tugmasini bosing.
-2. Quyidagilarni kiriting:
+- **Mode** — manzil rejimi (masalan, ``Interface address`` — interfeysning
+  o'z manzili).
+- **Translated to** — almashtiriladigan tashqi manzil.
 
-   - **Protocol** — TCP, UDP, ICMP yoki "barchasi" (any).
-   - **Label** — qoidaning tushunarli nomi (masalan, ``Veb-server``).
-   - **External IP / External Port** — tashqi (WAN) manzil va port
-     (masalan, ``203.0.113.5`` : ``443``).
-   - **Local IP / Local Port** — paket yo'naltiriladigan ichki server manzili
-     va porti (masalan, ``192.168.10.20`` : ``443``).
+Manzil rejimi interfeys sozlamalarida belgilanadi
+(qarang: :doc:`/network/interface`).
 
-3. **Saqlash (Save)** tugmasini bosing.
+Per-host WAN
+------------
 
-Qoida darhol kuchga kiradi va ro'yxatda paydo bo'ladi.
+Bir nechta WAN bo'lganda, ma'lum bir ichki hostni o'z tarmog'idan farqli
+WAN orqali chiqarish va o'sha WAN'ning NAT manzilini berish mumkin:
 
-Active Sessions tabi
-====================
+1. **Host address** — ichki host manzili.
+2. **Leaves via** — host trafigi chiqadigan WAN.
+3. **Add** tugmasini bosing.
 
-.. image:: ../_static/NATstats.png
-   :alt: NAT sessiyalari va vaqt chegaralari
+Destination NAT (DNAT / port forwarding)
+========================================
+
+DNAT ichki serverni tashqi manzil va port orqali internetga ochish
+(*publish*) uchun ishlatiladi. **Static mappings** jadvalida mavjud
+moslashuvlar ko'rsatiladi.
+
+.. image:: /_static/img/nat_dnat.png
+   :alt: Destination NAT tabi
    :align: center
    :width: 100%
 
-Bu tabda NAT trafigini kuzatish va vaqt chegaralarini sozlash mumkin.
+Yangi moslashuv yaratish uchun **New mapping** tugmasini bosing:
 
-Vaqt chegaralari (Session timeouts)
------------------------------------
+.. image:: /_static/img/nat_dnat_add.png
+   :alt: Yangi DNAT moslashuvi
+   :align: center
+   :width: 100%
 
-Sessiyaning bo'sh turish vaqti (sekundlarda) protokol turi bo'yicha sozlanadi:
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
-- **UDP** — UDP sessiyalari uchun.
-- **TCP established** — o'rnatilgan TCP ulanishlari uchun.
-- **TCP transitory** — o'rnatilayotgan (yarim ochiq) TCP ulanishlari uchun.
-- **ICMP** — ICMP (ping) trafigi uchun.
+   * - Maydon
+     - Tavsifi
+   * - **Protocol**
+     - ``All protocols``, ``TCP``, ``UDP`` yoki ``ICMP``.
+   * - **Label**
+     - Moslashuvning tushunarli nomi (masalan, ``web-server``).
+   * - **External IP / External port**
+     - Tashqaridan murojaat qilinadigan manzil va port (masalan,
+       ``203.0.113.10`` : ``443``). Port maydoni TCP yoki UDP tanlanganda
+       paydo bo'ladi.
+   * - **Internal IP / Internal port**
+     - Trafik yo'naltiriladigan ichki server manzili va porti (masalan,
+       ``192.168.51.20`` : ``443``).
 
-Qiymatlarni kiritib, **Save timeouts** tugmasini bosing.
+**Create** tugmasini bosing.
 
-Faol sessiyalar (Active NAT sessions)
--------------------------------------
+.. tip::
 
-Ayni paytda faol bo'lgan barcha NAT ulanishlari jadvalda ko'rsatiladi:
-protokol, ichki (Inside/Local) va tashqi (Outside/NAT) manzillar. Sessiyalarni
-IP bo'yicha qidirish, shuningdek alohida yoki barcha sessiyalarni tozalash
-(**Clear all**) mumkin.
+   Manzil maydonlaridagi kitob belgisi (📖) orqali qiymatni
+   :doc:`/policies/objects` dagi manzil obyektlaridan tanlash mumkin.
 
-Bundan tashqari, **User traffic summary** jadvalida har bir ichki IP bo'yicha
-sessiyalar soni, paketlar va umumiy trafik hajmi ko'rsatiladi.
+Active Sessions
+===============
+
+.. image:: /_static/img/nat_sessions.png
+   :alt: Faol NAT sessiyalari
+   :align: center
+   :width: 100%
+
+- **Session occupancy** — sessiyalar soni va chegaraga nisbatan bandlik
+  grafigi (vaqt oralig'i: Live, 1h, 24h, 7d, 30d).
+- **User Traffic Summary** — ichki IP manzillar bo'yicha sessiyalar,
+  paketlar, yuklash (upload), yuklab olish (download), jami trafik va ulush
+  (%). Shu orqali eng ko'p trafik ishlatayotgan foydalanuvchilarni aniqlash
+  mumkin.
+- **Active NAT sessions** — faol sessiyalar ro'yxati: protokol, ichki
+  manzil (*Inside*), almashtirilgan manzil (*Outside (NAT)*), tashqi host,
+  xizmat, uzatilgan baytlar. **Clear all** — barcha sessiyalarni tozalash.
+
+Timeouts
+========
+
+.. image:: /_static/img/nat_timeouts.png
+   :alt: NAT sessiya vaqtlari
+   :align: center
+   :width: 100%
+
+Faolsiz sessiya qancha vaqt (soniyalarda) saqlanishini belgilaydi:
+
+- **UDP** — UDP sessiyalari.
+- **TCP established** — o'rnatilgan TCP ulanishlar.
+- **TCP transitory** — ochilayotgan/yopilayotgan TCP ulanishlar.
+- **ICMP** — ICMP sessiyalari.
+
+Qiymatlarni o'zgartirib **Save** tugmasini bosing.
 
 .. note::
 
-   NAT qoidalari firewall qoidalari bilan birga ishlaydi. DNAT qoidasi
-   trafikni ichki serverga yo'naltirsa ham, trafik o'tishi uchun firewall'da
-   mos ruxsat qoidasi ham bo'lishi shart (qarang: :doc:`/policies/acl`).
+   DNAT orqali ochilgan server firewall qoidalari bilan ham himoyalanishi
+   kerak: faqat kerakli manbalar va portlarga ruxsat bering
+   (qarang: :doc:`/policies/acl`).

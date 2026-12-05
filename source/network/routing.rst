@@ -1,13 +1,13 @@
-======================
-Marshrutlash (Routing)
-======================
+==========================
+Marshrutlash (Routes)
+==========================
 
-Marshrutlash bo'limi tarmoq paketlari qaysi yo'nalish (interfeys yoki
-keyingi tugun — next-hop) orqali yuborilishini belgilaydi. Bu bo'limga
-o'tish uchun chap menyudagi **Network → Routes** bo'limini tanlang
+Marshrutlash jadvali trafik qaysi tarmoqqa qaysi yo'l (keyingi tugun —
+next hop) va qaysi interfeys orqali yuborilishini belgilaydi. Bu bo'limga
+o'tish uchun chap menyudan **Network → Routes** bo'limini tanlang
 (``/routes``).
 
-.. image:: ../_static/routing.png
+.. image:: /_static/img/routes.png
    :alt: Marshrutlash jadvali
    :align: center
    :width: 100%
@@ -15,66 +15,86 @@ o'tish uchun chap menyudagi **Network → Routes** bo'limini tanlang
 Marshrutlash jadvali
 ====================
 
-Sahifaning asosiy qismida joriy marshrutlash jadvali (FIB) ko'rsatiladi.
-Har bir yozuv quyidagi ustunlardan iborat:
-
 .. list-table::
    :header-rows: 1
-   :widths: 30 70
+   :widths: 22 78
 
    * - Ustun
      - Tavsifi
-   * - **Manzil tarmog'i (Destination)**
-     - Marshrut qaysi tarmoqqa tegishli ekani, CIDR ko'rinishida
-       (masalan, ``10.20.0.0/16``). ``0.0.0.0/0`` — standart marshrut
-       (default route), ya'ni boshqa hech bir marshrutga to'g'ri kelmaydigan
-       trafik.
-   * - **Keyingi tugun (Next-hop)**
-     - Paket yuboriladigan keyingi gateway IP manzili
-       (masalan, ``192.168.1.254``).
-   * - **Chiquvchi interfeys (Interface)**
-     - Paket qaysi interfeys orqali chiqib ketishi.
-   * - **Manba (Protocol)**
-     - Marshrut qanday paydo bo'lgani: statik (qo'lda kiritilgan) yoki ulangan
-       (connected — interfeys IP manzilidan kelib chiqqan).
+   * - **Type**
+     - Marshrut turi: ``Static`` (qo'lda qo'shilgan), ``DHCP`` (WAN
+       interfeysi DHCP orqali olgan standart marshrut), ``Connected``
+       (interfeysga to'g'ridan-to'g'ri ulangan tarmoq).
+   * - **Destination**
+     - Manzil tarmog'i (CIDR). ``0.0.0.0/0`` — standart marshrut
+       (default gateway).
+   * - **Next hop**
+     - Keyingi tugun manzili. ``Directly attached`` — tarmoq interfeysga
+       bevosita ulangan.
+   * - **Interface**
+     - Trafik chiqadigan interfeys.
+   * - **Priority**
+     - Ustuvorlik: kichik raqam birinchi ishlatiladi.
+   * - **Weight**
+     - Bir xil ustuvorlikdagi bir nechta next hop o'rtasida trafik ulushi.
+   * - **Actions**
+     - Statik marshrutni tahrirlash yoki o'chirish.
 
-Statik marshrut qo'shish
-========================
+**Show system entries** belgisi tizimning ichki (xizmat) marshrutlarini ham
+ko'rsatadi.
 
-Yangi marshrut qo'shish uchun **Marshrut qo'shish (Add Route)** tugmasini
-bosing va quyidagi maydonlarni to'ldiring:
+Marshrut qo'shish
+=================
 
-- **Manzil tarmog'i** — yo'naltirilishi kerak bo'lgan tarmoq, CIDR ko'rinishida
-  (masalan, ``172.16.0.0/24``).
-- **Keyingi tugun (Next-hop)** — paket yuboriladigan gateway IP manzili.
-- **Interfeys** — (ixtiyoriy) paket chiqishi kerak bo'lgan aniq interfeys.
+**Add route** tugmasini bosing va maydonlarni to'ldiring:
 
-So'ngra **Saqlash (Save)** tugmasini bosing. Marshrut darhol kuchga kiradi
-va jadvalda paydo bo'ladi.
+.. image:: /_static/img/route_add.png
+   :alt: Marshrut qo'shish oynasi
+   :align: center
+   :width: 100%
 
-Standart marshrut (Default Gateway)
------------------------------------
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
-Internetga chiqish uchun odatda standart marshrut sozlanadi:
+   * - Maydon
+     - Tavsifi
+   * - **Destination prefix**
+     - Manzil tarmog'i (masalan, ``10.20.0.0/16``). Standart marshrut uchun
+       ``0.0.0.0/0``.
+   * - **Next hop**
+     - Keyingi tugun (shlyuz) IP manzili (masalan, ``192.168.255.1``).
+       Trafik to'g'ridan-to'g'ri interfeysdan chiqishi kerak bo'lsa, bo'sh
+       qoldiring.
+   * - **Interface**
+     - Trafik chiqadigan interfeys.
+   * - **Priority**
+     - Kichik raqam birinchi ishlatiladi; kattaroq raqam — zaxira yo'l.
+   * - **Weight**
+     - Bir xil ustuvorlikdagi next hop'lar o'rtasidagi trafik ulushi.
 
-- **Manzil tarmog'i:** ``0.0.0.0/0``
-- **Keyingi tugun:** internet-provayder gateway manzili (yoki WAN interfeys
-  gateway).
+**Save** tugmasini bosing.
 
-Agar WAN interfeysi DHCP orqali manzil olsa, standart marshrut ko'pincha
-avtomatik tarzda qo'shiladi.
+Yuklamani taqsimlash va zaxira yo'l
+===================================
 
-Marshrutni o'chirish
-====================
+- Bitta manzilga bir xil **Priority** bilan bir nechta next hop qo'shilsa,
+  trafik ular o'rtasida **Weight** nisbatida taqsimlanadi (ECMP).
+- Turli **Priority** bilan qo'shilsa, kichik raqamli yo'l asosiy, kattasi
+  zaxira bo'ladi.
 
-Marshrutni jadvaldan o'chirish uchun kerakli yozuv yonidagi **O'chirish
-(Delete)** tugmasini bosing. Ulangan (connected) marshrutlarni qo'lda
-o'chirib bo'lmaydi — ular interfeys IP manzili o'zgarganda yoki o'chirilganda
-avtomatik yangilanib turadi.
+Misol: ikkinchi provayder orqali zaxira chiqish
+-----------------------------------------------
 
-.. note::
+- Asosiy: **Destination** ``0.0.0.0/0``, **Next hop** ``192.168.255.1``,
+  **Interface** ``WAN``, **Priority** ``0``.
+- Zaxira: **Destination** ``0.0.0.0/0``, **Next hop** ``172.16.0.1``,
+  **Interface** ``WAN2``, **Priority** ``10``.
 
-   Marshrutlash faqat paketning yo'nalishini belgilaydi. Trafikning ruxsat
-   etilishi yoki bloklanishi esa firewall qoidalari (ACL) orqali nazorat
-   qilinadi. To'liq ishlashi uchun marshrut va firewall qoidalari birga
-   sozlanishi kerak.
+.. tip::
+
+   Ma'lum manbalarning trafigini boshqa yo'ldan yuborish kerak bo'lsa
+   (siyosatga asoslangan marshrutlash), :doc:`/policies/abf` dan
+   foydalaning. Butun zonaning internet trafigini bitta WAN'ga biriktirish
+   uchun interfeysning **Preferred WAN egress** sozlamasi mavjud
+   (qarang: :doc:`/network/interface`).

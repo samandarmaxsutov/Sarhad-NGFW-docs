@@ -1,89 +1,122 @@
 ==========================================
-Sertifikat markazlari (PKI / Authorities)
+VPN sertifikatlari (Certificates / PKI)
 ==========================================
 
-Bu sahifa VPN ulanishlarini autentifikatsiya qilish uchun CA va sertifikatlarni
-boshqaradi. Bu bo'limga o'tish uchun chap menyudan **VPN → Authorities**
-bo'limini tanlang (``/pki/authorities``). Sahifa ikki qismdan iborat:
-**Certificate Authorities** (CA'lar) va **Issued Certificates** (berilgan
-sertifikatlar).
+Bu bo'limda VPN autentifikatsiyasi uchun ishlatiladigan sertifikat
+markazlari (CA) va ular chiqargan server/mijoz sertifikatlari boshqariladi.
+Bu bo'limga o'tish uchun chap menyudan **VPN → Certificates (PKI)** bo'limini
+tanlang (``/pki/authorities``).
 
-.. image:: ../_static/vpn_auth_certs.png
-   :alt: Sertifikat markazlari sahifasi
-   :align: center
-   :width: 100%
+Sahifa ikki tabdan iborat: **Authorities** va **Certificates**.
 
 Asosiy tushunchalar
 ===================
 
-- **CA (Certificate Authority)** — sertifikat beruvchi markaz. CA boshqa
-  sertifikatlarni imzolaydi va ularning haqiqiyligini kafolatlaydi.
-- **Server sertifikati** — server (masalan, VPN gateway) o'zini tasdiqlash
-  uchun ishlatadigan sertifikat.
-- **Mijoz sertifikati** — foydalanuvchi yoki peer'ni tasdiqlash uchun
-  ishlatiladigan sertifikat.
-- **CRL (Certificate Revocation List)** — bekor qilingan sertifikatlar ro'yxati.
+- **CA (Certificate Authority)** — boshqa sertifikatlarni imzolovchi markaz.
+- **Server sertifikati** — VPN gateway o'zini mijozlarga tasdiqlash uchun
+  ishlatadi.
+- **Mijoz sertifikati** — foydalanuvchi yoki peer'ni identifikatsiya qiladi.
+- **CRL** — bekor qilingan sertifikatlar ro'yxati.
+
+Authorities tabi
+================
+
+.. image:: /_static/img/pki_authorities.png
+   :alt: Sertifikat markazlari
+   :align: center
+   :width: 100%
+
+**Certificate Authorities** jadvalida **Name**, **Subject**, **Algorithm**,
+**Expires** va **CRL #** ko'rsatiladi. Qator amallari: shu CA bilan
+sertifikat chiqarish (**+**), CA sertifikatini yuklab olish, CRL'ni yangilash
+va o'chirish.
 
 CA yaratish
-===========
+-----------
 
-1. **Create** (Authority) tugmasini bosing.
-2. Quyidagilarni kiriting:
+**Create Authority** tugmasini bosing:
 
-   - **Name** — CA'ning ichki nomi (masalan, ``primary``).
-   - **Subject (CN)** — CA nomi (masalan, ``Sarhad Local CA``).
-   - **Key algorithm** — kalit algoritmi.
-   - **Validity (days)** — amal qilish muddati (kunlarda).
-   - Qo'shimcha: **Country**, **Organization**, **State/Province**,
-     **Locality**, **Organizational Unit**.
-
-3. **Create** tugmasini bosing.
-
-.. image:: ../_static/add_vpn_pki.png
-   :alt: CA (Certificate Authority) yaratish oynasi
+.. image:: /_static/img/pki_create_ca.png
+   :alt: CA yaratish
    :align: center
    :width: 100%
 
-Sertifikat berish (Issue)
-=========================
+- **Name** \* — ichki identifikator: ``A-Z``, ``a-z``, ``0-9``, ``._-``
+  (64 belgigacha).
+- **Key algorithm** — ``ECDSA P-384 (recommended)``, ``ECDSA P-256``,
+  ``RSA 3072`` yoki ``RSA 2048``.
+- **Common Name** \* — CA nomi.
+- **Validity (days)** — amal qilish muddati.
+- **Country**, **Organization**, **State / Province**, **Locality**,
+  **Organizational Unit** — ixtiyoriy.
 
-CA yaratilgach, undan sertifikat berish mumkin:
+**Create** tugmasini bosing. Tashqi CA'dan foydalanish uchun **Import CA**
+tugmasi mavjud.
 
-1. **Issue** (certificate) tugmasini bosing.
-2. **Type** — sertifikat turini tanlang:
+Certificates tabi
+=================
 
-   - **Server** — IKE (VPN) gateway uchun.
-   - **Client** — foydalanuvchi yoki peer uchun.
-
-3. **Signer CA** — sertifikatni imzolaydigan CA'ni tanlang.
-4. **Common Name** (masalan, ``vpn.sarhad.local``) va amal qilish muddatini
-   kiriting. Kerak bo'lsa **DNS SANs**, **IP SANs**, **Email** kabi qo'shimcha
-   maydonlarni to'ldiring.
-5. Sertifikatni bering.
-
-.. image:: ../_static/add_vpn_issue_cert.png
-   :alt: Sertifikat berish (Issue) oynasi
+.. image:: /_static/img/pki_certs.png
+   :alt: Chiqarilgan sertifikatlar
    :align: center
    :width: 100%
 
-Berilgan sertifikatlar **Issued Certificates** ro'yxatida turi, Common Name,
-imzolagan CA va holati bilan ko'rsatiladi. Sertifikatni yuklab olish (download)
-yoki VPN sozlamalarida ishlatish mumkin.
+**Issued Certificates** jadvalida **Type** (server/client), **Common Name**,
+**Signer CA**, **SANs**, **Expires** va **Status** ko'rsatiladi. Ro'yxatni
+turi bo'yicha filtrlash mumkin. Tashqi sertifikat uchun **Import certificate**
+tugmasi mavjud.
 
-.. image:: ../_static/vpn_certs.png
-   :alt: Berilgan sertifikatlar ro'yxati
+Sertifikat chiqarish
+--------------------
+
+**Issue Certificate** tugmasini bosing:
+
+.. image:: /_static/img/pki_issue.png
+   :alt: Sertifikat chiqarish
    :align: center
    :width: 100%
 
-Sertifikatni bekor qilish (Revoke)
-==================================
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
-Agar sertifikat xavf ostida qolsa yoki endi kerak bo'lmasa, uni ro'yxatdan
-tanlab **Revoke** tugmasini bosing. Bekor qilingan sertifikat CRL'ga qo'shiladi
-va undan keyin ishonchsiz deb hisoblanadi.
+   * - Maydon
+     - Tavsifi
+   * - **Type** \*
+     - ``Server (for IKE gateway)`` yoki ``Client (for a user / peer)``.
+       Server sertifikatlari VPN dvigateli talab qiladigan *serverAuth* va
+       *ikeIntermediate* EKU'larini o'z ichiga oladi.
+   * - **Signed by** \*
+     - Sertifikatni imzolaydigan CA.
+   * - **Key algorithm**
+     - ECDSA P-384/P-256 yoki RSA 3072/2048.
+   * - **Common Name** \*
+     - Xost nomi ko'rinishidagi nom. Server uchun mijozlar ulanadigan nomga
+       mos bo'lishi kerak; mijoz uchun foydalanuvchini identifikatsiya qiladi.
+   * - **Validity (days)**
+     - Amal qilish muddati.
+   * - **DNS SANs**
+     - Har qatorda bitta xost nomi. Mijozlar ulanishi mumkin bo'lgan barcha
+       nomlar shu yerda bo'lishi shart.
+   * - **IP SANs**
+     - Har qatorda bitta IP. Mijozlar IP orqali ulansa majburiy — aks holda
+       iOS/macOS sertifikatni rad etadi.
+   * - **Country / Organization**
+     - Ixtiyoriy.
+
+**Issue** tugmasini bosing.
+
+Tipik ketma-ketlik
+==================
+
+1. CA yarating (masalan, ``ra-ca-cert``).
+2. Shu CA bilan **Server** sertifikat chiqaring: Common Name va DNS/IP
+   SANs'ga VPN'ning ommaviy nomi va WAN IP manzilini kiriting.
+3. :doc:`/vpn/ra` da gateway yaratishda shu server sertifikatini tanlang.
+4. Sertifikat bilan ishlaydigan S2S tunnel uchun ikkala tomonda ham mos
+   sertifikatlar kerak bo'ladi (qarang: :doc:`/vpn/s2s`).
 
 .. note::
 
-   CA'ning maxfiy kalitini xavfsiz saqlang. Agar maxfiy kalit o'g'irlansa,
-   tajovuzkor soxta sertifikatlar yaratishi mumkin. Shubha tug'ilsa, CA'ni
-   bekor qiling va yangisini yarating.
+   TLS tekshiruvi uchun sertifikatlar alohida sahifada boshqariladi
+   (qarang: :doc:`/security/certificates`).

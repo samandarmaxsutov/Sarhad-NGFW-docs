@@ -14,14 +14,49 @@ Birinchi sozlash qadamlari
 --------------------
 
 Qurilma birinchi marta yoqilganda boshqaruv (MGMT) interfeysiga IP manzil
-berish kerak. Buni qurilmaga ulangan fizik konsol (monitor/klaviatura) orqali
-bajaring: konsol menyusida IP manzil va niqobni kiriting.
+berish kerak. Buni qurilmaga ulangan fizik konsol (monitor/klaviatura)
+orqali **Sarhad-Guard Console** menyusida bajaring.
 
-So'ngra shu tarmoqdagi kompyuter brauzeridan boshqaruv panelini oching:
+.. image:: /_static/img/console.png
+   :alt: Sarhad-Guard Console
+   :align: center
+   :width: 100%
+
+Menyu yuqorisida joriy holat ko'rsatiladi: boshqaruv interfeysi nomi va MAC
+manzili (**Management interface**), uning IP manzili (**IPv4 address**) va
+veb-panel manzili (**Web UI**). Kerakli amal raqamini kiritib **Enter** ni
+bosing:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Menyu bandi
+     - Vazifasi
+   * - **1) Set static IP / mask / gateway**
+     - Boshqaruv interfeysiga statik IP manzil, tarmoq niqobi va shlyuzni
+       qo'lda berish.
+   * - **2) Use DHCP**
+     - Boshqaruv interfeysi manzilni tarmoqdagi DHCP serverdan avtomatik
+       oladi.
+   * - **3) Choose management interface**
+     - Qaysi fizik interfeys boshqaruv (MGMT) interfeysi bo'lishini tanlash.
+   * - **4) Show status**
+     - Joriy tarmoq holatini ko'rsatish.
+   * - **5) Reboot**
+     - Qurilmani qayta yuklash.
+
+So'ngra shu tarmoqdagi kompyuter brauzeridan **Web UI** qatorida
+ko'rsatilgan manzilni oching:
 
 .. code-block:: text
 
    https://<mgmt-ip>:8443
+
+.. tip::
+
+   Agar veb-panel manzili noto'g'ri o'zgartirilib, ulanish yo'qolsa, shu
+   konsol menyusi orqali boshqaruv IP manzilini qayta sozlash mumkin.
 
 2. Litsenziyani faollashtirish
 ------------------------------
@@ -35,49 +70,63 @@ Batafsil: :doc:`/introduction/licensing`.
 3. Tizimga kirish va parolni almashtirish
 -----------------------------------------
 
-Standart hisob (``admin`` / ``admin123``) bilan kiring va birinchi ishda
-**root va admin parollarini darhol o'zgartiring**.
+Standart hisob (``root`` / ``admin123`` yoki ``admin`` / ``admin123``)
+bilan kiring. Birinchi kirishda tizim boshlang'ich parolni almashtirishni
+talab qiladi — **root va admin parollarini darhol o'zgartiring**.
 
-Batafsil: :doc:`/introduction/login`, :doc:`/system/users`.
+Batafsil: :doc:`/introduction/login`, :doc:`/system/administration`.
 
 4. Interfeys va zonalarni sozlash
 ---------------------------------
 
-Tarmoq interfeyslariga zona (WAN/LAN/DMZ) tayinlang va IP manzillarni bering.
-WAN — internet tomon, LAN — ichki tarmoq.
+**Network → Interfaces** sahifasida tarmoq interfeyslariga zona
+(WAN / LAN / DMZ) tayinlang va IP manzillarni bering. WAN — internet tomon,
+LAN — ichki tarmoq.
 
 Batafsil: :doc:`/network/interface`.
 
-5. Marshrut va NAT
-------------------
+5. Marshrut, NAT va DHCP
+------------------------
 
-Internetga chiqish uchun standart marshrut (default gateway) qo'shing va ichki
-tarmoq internetga chiqishi uchun NAT (SNAT) ni sozlang.
+- WAN interfeysi DHCP orqali manzil olsa, standart marshrut avtomatik
+  qo'shiladi; aks holda **Routes** sahifasida ``0.0.0.0/0`` marshrutini
+  qo'lda qo'shing.
+- WAN orqali chiquvchi trafik uchun manba NAT (SNAT) avtomatik qo'llaniladi.
+- Ichki mijozlarga manzil tarqatish uchun **DHCP** scope yarating.
 
-Batafsil: :doc:`/network/routing`, :doc:`/network/nat`.
+Batafsil: :doc:`/network/routing`, :doc:`/network/nat`, :doc:`/network/dhcp`.
 
 6. Firewall qoidalari
 ---------------------
 
-Tarmoqlar o'rtasidagi trafikni boshqarish uchun firewall qoidalarini yarating.
-Zonalar o'rtasidagi asosiy qoidalar avtomatik yaratiladi, qolganini o'zingiz
-qo'shasiz.
+Zonalar o'rtasidagi asosiy qoidalar (built-in zone rules) avtomatik
+yaratiladi: LAN'dan internetga chiqishga ruxsat beriladi, kutilmagan kiruvchi
+trafik bloklanadi. Qo'shimcha cheklov yoki ruxsatlarni **Firewall Policies**
+sahifasida yarating va **Apply Rules** tugmasi bilan kuchga kiriting.
 
-Batafsil: :doc:`/policies/acl`.
+Batafsil: :doc:`/policies/acl`, :doc:`/policies/objects`.
 
 7. Qo'shimcha xizmatlar (ixtiyoriy)
 -----------------------------------
 
 Asosiy tarmoq ishlaganidan so'ng kerakli qo'shimcha funksiyalarni yoqing:
 
-- Masofaviy xodimlar uchun VPN: :doc:`/vpn/overview`
 - Hujumlarni aniqlash va oldini olish: :doc:`/security/ids`
-- IP manzillarni avtomatik tarqatish: :doc:`/network/dhcp`
+- Shifrlangan trafikni tekshirish: :doc:`/security/tls-interception`
+- Domenlar bo'yicha bloklash: :doc:`/security/dns-filter`
+- Masofaviy xodimlar va filiallar uchun VPN: :doc:`/vpn/overview`
+
+8. Holatni tekshirish
+---------------------
+
+**System → Diagnostics** sahifasidagi **Health** tabi tizimning barcha
+qismlari ishlayotganini ko'rsatadi va muammolarni tuzatish bo'yicha maslahat
+beradi. Batafsil: :doc:`/system/diagnostics`.
 
 Qo'llanma tuzilishi
 ====================
 
-Qo'llanma quyidagi bo'limlardan iborat:
+Qo'llanma bo'limlari veb-interfeysning chap menyusi tartibida joylashgan:
 
 .. list-table::
    :header-rows: 1
@@ -86,22 +135,26 @@ Qo'llanma quyidagi bo'limlardan iborat:
    * - Bo'lim
      - Mazmuni
    * - **Kirish**
-     - Tizimga kirish, Dashboard va litsenziya.
-   * - **Tarmoq sozlamalari**
-     - Interfeyslar, marshrutlash, NAT, DHCP.
-   * - **Firewall qoidalari**
-     - ACL qoidalari, MAC filtr, trafik cheklash (Policer).
-   * - **Xavfsizlik**
-     - IDS/IPS, TLS tekshiruvi, sertifikatlar (PKI).
+     - Litsenziya, tizimga kirish va Dashboard.
+   * - **Network**
+     - Interfeyslar, marshrutlash, NAT, DHCP, DNS.
+   * - **Firewall Policies**
+     - Firewall qoidalari, manzil va xizmat obyektlari, MAC filtr, ABF,
+       trafik cheklash (Policer), Flow Monitoring.
+   * - **Security Profiles**
+     - IDS/IPS, SSL/TLS tekshiruvi, DNS filtrlash, tekshiruv sertifikatlari.
    * - **VPN**
-     - Remote Access, Site-to-Site va umumiy sozlamalar.
-   * - **Tizim sozlamalari**
-     - Foydalanuvchilarni boshqarish.
-   * - **Monitoring**
-     - Jurnallar va trafik monitoringi.
+     - Umumiy ko'rinish, Site-to-Site, Remote Access, PKI va sozlamalar.
+   * - **System**
+     - Administration (umumiy sozlamalar, foydalanuvchilar, vaqt, texnik
+       xizmat) va Diagnostics.
+   * - **Logs**
+     - Trafik, URL, DNS, VPN, IDS/IPS va tizim jurnallari hamda jurnal
+       sozlamalari.
 
 .. tip::
 
-   Har bir sozlash bosqichidan so'ng yuqori paneldagi **Konfiguratsiyani
-   saqlash** tugmasini bosing — shunda o'zgarishlar qurilma qayta ishga
-   tushganidan keyin ham saqlanib qoladi.
+   Konfiguratsiyaning zaxira nusxasini muntazam oling: chap pastki
+   burchakdagi foydalanuvchi menyusidan **Download configuration** ni
+   tanlang. Kerak bo'lganda uni **Restore from file** orqali tiklash mumkin
+   (qarang: :doc:`/introduction/dashboard`).

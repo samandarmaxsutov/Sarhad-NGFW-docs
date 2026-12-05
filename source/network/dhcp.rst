@@ -1,62 +1,106 @@
-==============================
+==================
 DHCP server
-==============================
+==================
 
-DHCP (Dynamic Host Configuration Protocol) tarmoqdagi qurilmalarga IP
-manzillarni avtomatik tarqatish imkonini beradi. Bu bo'limga o'tish uchun chap
-menyudan **Network → DHCP Server** bo'limini tanlang (``/dhcp-server``).
+DHCP server ichki tarmoqdagi qurilmalarga IP manzil, standart shlyuz va DNS
+serverlarni avtomatik tarqatadi. Bu bo'limga o'tish uchun chap menyudan
+**Network → DHCP** bo'limini tanlang (``/dhcp-server``).
 
-.. image:: ../_static/dhcp.png
-   :alt: DHCP Server sahifasi
+Sahifa to'rt tabdan iborat: **Scopes** (manzillar hovuzlari), **Leases**
+(berilgan manzillar), **Reservations** (zaxiralangan manzillar) va
+**Address map** (manzillar xaritasi). Tab nomi yonidagi raqam elementlar
+sonini ko'rsatadi.
+
+Scopes
+======
+
+.. image:: /_static/img/dhcp_server.png
+   :alt: DHCP scope'lar
    :align: center
    :width: 100%
 
-DHCP qoidasi qo'shish
-=====================
+**DHCP scopes** jadvalida har bir scope uchun interfeys, tarmoq, manzillar
+diapazoni, standart shlyuz, DNS serverlar, ijara muddati va bandlik
+(**Usage**, masalan ``0 / 241 · 0%``) ko'rsatiladi.
 
-DHCP qoidasini yaratish juda sodda — interfeys tanlanadi va IP manzillar
-oralig'i kiritiladi. Tarmoq (subnet) va shlyuz (gateway) interfeysning o'z IP
-manzilidan avtomatik olinadi, ularni qo'lda kiritish shart emas.
+Scope qo'shish
+--------------
 
-1. **Add rule** tugmasini bosing.
-2. Quyidagilarni belgilang:
+**Add scope** tugmasini bosing:
 
-   - **Interface** — DHCP xizmati ishlaydigan interfeysni tanlang.
-   - **IP range** — tarqatiladigan manzillar oralig'i
-     (masalan, ``20.20.20.10-20.20.20.200``).
-
-3. **Saqlash (Save)** tugmasini bosing.
-
-.. image:: ../_static/dhcp_add.png
-   :alt: DHCP qoidasi qo'shish oynasi
+.. image:: /_static/img/dhcp_add.png
+   :alt: DHCP scope qo'shish
    :align: center
    :width: 100%
 
-Qo'shilgan qoidalar **Rules** jadvalida interfeys va IP oralig'i bilan
-ko'rsatiladi. Qoidani keyinchalik tahrirlash yoki o'chirish mumkin.
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
-Faol IP manzillar (Active leases)
-=================================
+   * - Maydon
+     - Tavsifi
+   * - **Interface**
+     - Scope ishlaydigan interfeys (masalan, ``LAN``). Avval interfeysni
+       tanlang — qolgan maydonlar shu interfeys tarmog'iga moslab to'ldiriladi.
+   * - **Address range**
+     - Avtomatik tarqatiladigan manzillar diapazoni (masalan,
+       ``192.168.51.10`` – ``192.168.51.250``). Statik serverlar va shlyuz
+       manzili diapazondan tashqarida bo'lishi kerak.
+   * - **Default gateway**
+     - Mijozlarga beriladigan standart shlyuz (option 3). Interfeys manzili
+       bilan oldindan to'ldiriladi; diapazondan tashqarida bo'lishi shart.
+   * - **Lease time**
+     - Ijara muddati (daqiqa, soat yoki kun). Bo'sh qoldirilsa, standart qiymat
+       ishlatiladi.
+   * - **DNS servers**
+     - Vergul bilan ajratilgan DNS manzillari. Bo'sh qoldirilsa, DNS resolver
+       sozlamasiga amal qilinadi: DNS filtrlash yoqilgan bo'lsa, mijozlarga
+       firewall manzili beriladi va bloklash ro'yxati qo'llaniladi.
+   * - **Domain name**
+     - Mijozlarga beriladigan qidiruv domeni (option 15). Ixtiyoriy.
 
-**Active leases** bo'limida ayni paytda qurilmalarga berilgan IP manzillar
-ro'yxati ko'rsatiladi:
+**Save** tugmasini bosing.
 
-- **IP** — qurilmaga berilgan manzil.
-- **MAC** — qurilmaning fizik manzili.
-- **Hostname** — qurilma nomi.
-- **Expires** — manzilning amal qilish muddati tugash vaqti.
-- **Status** — manzil holati.
+.. note::
 
-Shu orqali tarmoqqa ulangan qurilmalarni kuzatib borish mumkin.
+   DHCP serverni interfeysni tahrirlash panelidan ham yoqish mumkin
+   (**DHCP Server** → **Address range**), qarang: :doc:`/network/interface`.
 
-Interfeys oynasidan yoqish
-==========================
+Leases
+======
 
-DHCP serverni interfeysning sozlash oynasidan ham yoqish mumkin
-(qarang: :doc:`/network/interface`):
+.. image:: /_static/img/dhcp_leases.png
+   :alt: DHCP ijaralari
+   :align: center
+   :width: 100%
 
-1. Interfeys qatorini ikki marta bosib, sozlash oynasini oching.
-2. **DHCP Server** tugmachasini yoqing.
-3. **IP Range** maydoniga manzillar oralig'ini kiriting — tarmoq va shlyuz
-   interfeys IP manzilidan avtomatik aniqlanadi va oynada ko'rsatiladi.
-4. **Saqlash** tugmasini bosing.
+Bu tabda manzil olgan qurilmalar ko'rsatiladi: **IP**, **MAC**,
+**Hostname**, **Scope**, **Expires** (tugash vaqti), **Remaining** (qolgan
+vaqt) va **Status** (``Active`` / ``Expired``). Ro'yxatni scope va holat
+bo'yicha filtrlash mumkin.
+
+Reservations
+============
+
+.. image:: /_static/img/dhcp_reservations.png
+   :alt: DHCP zaxiralari
+   :align: center
+   :width: 100%
+
+Zaxiralangan manzil har doim bitta qurilmaga (MAC manzil bo'yicha) beriladi —
+qurilma onlayn bo'lmasa ham. **Add reservation** tugmasini bosib IP, MAC va
+xost nomini kiriting. Printerlar, serverlar va kameralar uchun qulay.
+
+Address map
+===========
+
+.. image:: /_static/img/dhcp_map.png
+   :alt: DHCP manzillar xaritasi
+   :align: center
+   :width: 100%
+
+Tanlangan scope bo'yicha manzillar holatining umumiy ko'rinishi: bandlik
+(**Utilisation**), bo'sh, ijaraga berilgan, zaxiralangan va muddati o'tgan
+manzillar soni. Band manzillar alohida qator bo'lib, bo'sh manzillar
+diapazon sifatida ko'rsatiladi. Filtrlar: **All**, **In use**, **Reserved**,
+**Free ranges**.

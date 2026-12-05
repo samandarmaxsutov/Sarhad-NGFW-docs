@@ -2,115 +2,117 @@
 Site-to-Site VPN (Ofislararo tunnel)
 ==========================================
 
-Site-to-Site (S2S) VPN ikki tarmoqni (masalan, bosh ofis va filial) internet
-orqali doimiy **IKEv2 / IPsec** tunnel bilan bog'laydi. Ikkala tomon
-foydalanuvchilari xuddi bitta lokal tarmoqdagidek aloqa qila oladi. Bu bo'limga
-o'tish uchun chap menyudan **VPN → Site-to-Site** bo'limini tanlang
-(``/vpn/s2s``).
+Site-to-Site (S2S) VPN ikki ofis tarmog'ini internet orqali doimiy, shifrlangan
+IKEv2 tunnel bilan bog'laydi. Har ikki tarmoqdagi qurilmalar bir-biri bilan
+xuddi bitta lokal tarmoqdagidek ishlaydi. Bu bo'limga o'tish uchun chap
+menyudan **VPN → Site-to-Site** bo'limini tanlang (``/vpn/s2s``).
 
-.. image:: ../_static/vpn_site_to_site.png
+.. image:: /_static/img/vpn_s2s.png
    :alt: Site-to-Site VPN sahifasi
    :align: center
    :width: 100%
 
-Tunnel yaratish
-===============
-
-**New Tunnel** tugmasini bosing va quyidagi maydonlarni to'ldiring.
-
-Asosiy maydonlar
-----------------
+Tunnellar jadvali
+=================
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 70
+   :widths: 20 80
+
+   * - Ustun
+     - Tavsifi
+   * - **Name**
+     - Tunnel nomi.
+   * - **Peer**
+     - Masofaviy gateway manzili.
+   * - **Auth**
+     - Autentifikatsiya usuli: ``psk``, ``rsa`` yoki ``ecdsa``.
+   * - **Subnets**
+     - Mahalliy va masofaviy tarmoqlar (masalan,
+       ``192.168.51.0/24 ↔ 10.10.10.0/24``).
+   * - **Status**
+     - Tunnel holati: ``Up`` yoki ``Down``.
+   * - **Enabled**
+     - Tunnelni yoqish/o'chirish.
+   * - **Actions**
+     - Tahrirlash, masofaviy tomon uchun konfiguratsiyani ko'rish/nusxalash
+       va o'chirish.
+
+Yangi tunnel yaratish
+=====================
+
+**New Tunnel** tugmasini bosing:
+
+.. image:: /_static/img/s2s_add.png
+   :alt: Yangi S2S tunnel yaratish
+   :align: center
+   :width: 100%
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
 
    * - Maydon
      - Tavsifi
-   * - **Name**
-     - Tunnel nomi (masalan, ``branch-london``). IKE ulanish nomi sifatida
-       ishlatiladi.
-   * - **Auth**
-     - Autentifikatsiya usuli: **Pre-shared key** (umumiy maxfiy kalit),
-       **RSA certificate** yoki **ECDSA certificate**.
+   * - **Name** \*
+     - Tunnel nomi: ``A–Z``, ``0–9``, ``._-`` (64 belgigacha). IKE ulanish
+       nomi sifatida ishlatiladi.
+   * - **Auth** \*
+     - ``Pre-shared key`` (umumiy kalit), ``RSA certificate`` yoki
+       ``ECDSA certificate``.
    * - **Enabled**
-     - Tunnelni darhol yoqish belgisi.
-   * - **Remote gateway(s)**
-     - Masofaviy (peer) qurilmaning ommaviy IP yoki domen nomi. Har qatorda
-       bittadan — bir nechtasi failover (zaxira) sifatida ishlatiladi.
+     - Tunnelni yaratilishi bilan yoqish.
+   * - **Remote gateway(s)** \*
+     - Masofaviy tomonning ommaviy IP manzili yoki domen nomi. Zaxira
+       (failover) uchun har qatorda bittadan bir nechta manzil kiritish mumkin.
    * - **Listen on (this side)**
-     - Bu tomon tinglaydigan WAN interfeysi (standart "Any interface" ko'pchilik
-       holatda yetarli).
-   * - **Pre-shared key**
-     - (Agar Auth = PSK bo'lsa) umumiy maxfiy kalit. **Ikkala tomonda bir xil**
-       va kamida 16 belgidan iborat bo'lishi shart. **Generate** tugmasi bilan
-       yaratish mumkin.
-   * - **Server certificate**
-     - (Agar Auth = sertifikat bo'lsa) PKI'dan server sertifikati. Qarang:
-       :doc:`/vpn/authorities`.
-   * - **Local subnets**
-     - Bu tomondagi (mahalliy) tarmoqlar, har qatorda bitta CIDR.
-   * - **Remote subnets**
-     - Narigi tomondagi (masofaviy) tarmoqlar, har qatorda bitta CIDR.
+     - VPN tinglaydigan WAN interfeysi. ``Any interface (recommended)`` —
+       ko'pchilik holatlar uchun mos.
+   * - **Pre-shared key** \*
+     - Umumiy kalit — ikkala tomonda bir xil bo'lishi kerak, kamida 16 belgi.
+       (Sertifikat tanlanganda uning o'rniga sertifikat maydonlari chiqadi —
+       qarang: :doc:`/vpn/authorities`.)
+   * - **Local subnets** \*
+     - Shu gateway ortidagi tarmoqlar, har qatorda bitta CIDR.
+   * - **Remote subnets** \*
+     - Masofaviy tomon ortidagi tarmoqlar, har qatorda bitta CIDR.
+   * - **Crypto profile**
+     - ``Recommended (use VPN Settings defaults)`` — global sozlamalardan
+       foydalanish (tavsiya etiladi). Boshqa variantlar: *Modern only*,
+       *Compatible*, *Widely compatible*, *Legacy* (xavfsiz emas) yoki
+       *Custom* — proposal va vaqtlarni qo'lda tanlash.
 
-Bu tarmoqlar **traffic selector** vazifasini bajaradi: faqat Local va Remote
-tarmoqlar o'rtasidagi trafik IPsec orqali shifrlanadi.
+**Show advanced** orqali qo'shimcha parametrlar (IKE identifikatorlari,
+DPD, vaqtlar va h.k.) ochiladi. **Create** tugmasini bosing.
 
-Shifrlash va qo'shimcha sozlamalar
-----------------------------------
+Masofaviy tomonni sozlash
+=========================
 
-- **Crypto profile** — shifrlash to'plami. Standart "Recommended" qiymati
-  global sozlamalardan olinadi (:doc:`/vpn/settings`).
-- **Show advanced** ostida: **Mode** (Policy-based yoki Route-based), **Role**
-  (Auto — ham boshlaydi ham qabul qiladi, yoki Responder only — faqat qabul
-  qiladi), IKE/ESP proposal, lifetime va DPD parametrlari.
+Masofaviy tomonda ham ko'zgu (mirror) konfiguratsiya bo'lishi kerak:
 
-.. important::
+- **Remote gateway** — shu firewall'ning WAN manzili.
+- **Local / Remote subnets** — o'rinlari almashtirilgan.
+- **Pre-shared key** va **Crypto profile** — bir xil.
 
-   Tunnel ishlashi uchun ikkala tomon sozlamalari bir-biriga mos kelishi shart:
+Agar masofaviy tomon ham Sarhad NGFW bo'lsa, tunnel qatoridagi amal orqali
+tayyor konfiguratsiyani ko'rib, **Copy** tugmasi bilan nusxalash mumkin.
 
-   - Bir tomonning **Local subnets** i ikkinchi tomonning **Remote subnets** i
-     bo'lishi (ya'ni teskari).
-   - **Auth** usuli bir xil; PSK ishlatilsa, kalit aynan bir xil.
-   - Shifrlash proposal'lari mos kelishi.
+Muammolarni bartaraf etish
+==========================
 
-Tunnelni boshqarish
-===================
+Tunnel ``Down`` holatida qolsa:
 
-Yaratilgan tunnellar jadvalda **Name**, **Peer**, **Auth**, **Subnets**,
-**Status** va **Enabled** ustunlari bilan ko'rsatiladi. Har bir tunnel uchun
-amallar:
-
-- **Enabled** belgisi — tunnelni yoqish yoki o'chirish.
-- **Initiate** — IKE ulanishini qo'lda boshlash (tunnel "Connecting" da
-  qotib qolsa foydali).
-- **Terminate** — IPsec SA'ni qo'lda tushirish (konfiguratsiya saqlanadi).
-- **Edit / Delete** — tahrirlash yoki o'chirish.
-
-Holat (Status)
-==============
-
-.. list-table::
-   :header-rows: 1
-   :widths: 22 78
-
-   * - Holat
-     - Ma'nosi
-   * - **Up**
-     - Tunnel faol, trafik shifrlanmoqda.
-   * - **Connecting**
-     - Tunnel yoqilgan, ulanish o'rnatilmoqda.
-   * - **Down**
-     - Tunnel yoqilgan, lekin faol SA yo'q (peer mavjud emas yoki Terminate
-       bosilgan).
-   * - **Failed**
-     - Ulanish urinishi muvaffaqiyatsiz (odatda sozlamalar mos kelmaganda).
-   * - **Disabled**
-     - Tunnel o'chirilgan (Enabled belgisi olib tashlangan).
+- Firewall'ning internetga chiqishi borligini va masofaviy gateway manzili
+  to'g'riligini tekshiring.
+- Masofaviy tomonda UDP **500** va **4500** portlari ochiq ekanligiga ishonch
+  hosil qiling.
+- Ikkala tomonda kalit, tarmoqlar va crypto profili mosligini tekshiring.
+- :doc:`/system/diagnostics` sahifasidagi **Health** tabi (*the other side
+  does not respond* kabi xabarlar) va :doc:`/logs/logs` dagi **VPN Logs**
+  jurnali sababni aniqlashga yordam beradi.
 
 .. note::
 
-   Tunnel "Down" yoki "Failed" da qolsa, eng ko'p uchraydigan sabablar: ikki
-   tomondagi shifrlash proposal'larining mos kelmasligi, noto'g'ri PSK,
-   teskari yozilmagan subnetlar, yoki WAN firewall'i IPsec portlarini (UDP 500
-   va 4500) bloklab qo'ygani.
+   Tunnel orqali o'tadigan trafik ham firewall qoidalariga bo'ysunadi.
+   VPN interfeysi (``ipsec0``) uchun kerakli ruxsat qoidalari mavjudligini
+   tekshiring (qarang: :doc:`/policies/acl`).

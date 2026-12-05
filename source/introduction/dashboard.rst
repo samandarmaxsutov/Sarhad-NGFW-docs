@@ -3,126 +3,153 @@ Dashboard oynasi
 ================
 
 Tizimga muvaffaqiyatli kirgandan so'ng siz avtomatik ravishda **Dashboard**
-sahifasiga o'tasiz. Bu — boshqaruv panelining bosh sahifasi bo'lib, qurilmaning
-umumiy holatini va tarmoq faoliyatini bir qarashda ko'rish imkonini beradi.
-Sahifadagi ma'lumotlar real vaqtda, har necha soniyada avtomatik
-yangilanib turadi.
+sahifasiga (``/``) o'tasiz. Bu — boshqaruv panelining bosh sahifasi bo'lib,
+qurilmaning umumiy holatini va tarmoq faoliyatini bir qarashda ko'rish imkonini
+beradi. Dashboard **vidjetlar** (widgets) dan tashkil topgan va ularni
+o'zingizga moslab joylashtirishingiz mumkin.
 
-.. image:: /_static/dashboard.png
+.. image:: /_static/img/dashboard_full.png
    :alt: Dashboard
    :align: center
    :width: 100%
 
-Statistika kartalari
-====================
+Vaqt oralig'i va joylashuv
+==========================
 
-Sahifaning yuqori qismida qurilmaning asosiy holati to'rtta karta ko'rinishida
-ko'rsatiladi:
+Sahifa yuqorisida quyidagi boshqaruv elementlari bor:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 65
+- **Add widget** — yashirilgan vidjetlarni qaytadan qo'shish (masalan,
+  *Intrusion alerts*, *VPN*, *Critical problems*, *System Information*).
+- **Reset layout** — vidjetlar joylashuvini standart holatga qaytarish.
+- **Live (5m) / 1h / 24h / 7d / 30d** — grafiklar ko'rsatadigan vaqt oralig'i.
+  *Live* rejimida oxirgi 5 daqiqa real vaqtda yangilanib turadi.
 
-   * - Ko'rsatkich
-     - Nimani bildiradi
-   * - **Active Interfaces** (Faol interfeyslar)
-     - Ayni paytda faol (UP holatdagi) tarmoq interfeyslari soni.
-   * - **CPU Usage** (CPU yuki)
-     - Protsessorning band qilingan qismi (foizda). Doimiy yuqori qiymat
-       qurilma chegaraga yaqinlashayotganini bildiradi.
-   * - **Memory Usage** (Xotira)
-     - Ishlatilayotgan operativ xotira (RAM) miqdori.
-   * - **System Uptime** (Ish vaqti)
-     - Qurilma oxirgi qayta ishga tushishidan beri uzluksiz qancha vaqt
-       ishlayotganini ko'rsatadi.
+Har bir vidjetning o'ng yuqori burchagidagi menyu (≡) orqali uni yashirish
+(**Hide widget**) mumkin. **Open page** havolasi tegishli batafsil sahifani
+ochadi.
 
-Interfeys grafiklari va statistikasi
-====================================
+.. image:: /_static/img/dashboard_add_widget.png
+   :alt: Vidjet qo'shish menyusi
+   :align: center
+   :width: 100%
 
-Kartalardan pastda tarmoq trafigi ikki ko'rinishda taqdim etiladi.
-
-**Trafik grafiklari** — interfeyslar bo'yicha trafikning vaqt davomida
-o'zgarishini ko'rsatadigan real vaqtdagi grafiklar. Ular orqali qaysi interfeys
-qancha yuklanganini va trafikdagi keskin o'zgarishlarni (masalan, kutilmagan
-burstlarni) tezda payqash mumkin.
-
-**Interface Statistics jadvali** — har bir interfeys uchun aniq raqamli
-ko'rsatkichlar:
+Vidjetlar
+=========
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 70
+   :widths: 28 72
 
-   * - Ustun
-     - Tavsifi
-   * - **RX Bytes / TX Bytes**
-     - Qabul qilingan (RX) va yuborilgan (TX) ma'lumot hajmi (baytlarda).
-   * - **RX Pkts / TX Pkts**
-     - Qabul qilingan va yuborilgan paketlar soni.
-   * - **Drops**
-     - Tashlab yuborilgan (qabul qilinmagan) paketlar soni. Yuqori qiymat
-       tarmoqda muammo borligidan dalolat berishi mumkin.
+   * - Vidjet
+     - Nimani ko'rsatadi
+   * - **Throughput**
+     - Interfeyslar bo'yicha o'tkazuvchanlik (bit/s) grafigi; ↓ qabul
+       qilingan, ↑ yuborilgan. Ro'yxatdan bitta interfeysni yoki
+       *All Interfaces* ni tanlash mumkin.
+   * - **Packet Rate**
+     - Interfeyslar bo'yicha paketlar tezligi (pps).
+   * - **Sessions**
+     - Joriy sessiyalar soni va maksimal chegaraga nisbatan ulushi
+       (masalan, ``1 / 262,144 (0%)``).
+   * - **CPU Usage**
+     - Protsessor yuklanishi (foizda). Doimiy yuqori qiymat qurilma
+       chegaraga yaqinlashayotganini bildiradi.
+   * - **Memory Usage**
+     - Operativ xotira (RAM) bandligi.
+   * - **Disk**
+     - Disk bandligi (ishlatilgan / jami hajm).
+   * - **DNS queries**
+     - DNS so'rovlari grafigi va bloklangan so'rovlar ulushi
+       (*Blocked share*).
+   * - **Top blocked domains**
+     - Oxirgi 24 soatda eng ko'p bloklangan domenlar
+       (qarang: :doc:`/security/dns-filter`).
+   * - **Interfaces by role**
+     - Interfeyslarning zonalar (LAN, WAN, MGMT, …) bo'yicha taqsimoti.
+   * - **DHCP devices**
+     - DHCP orqali manzil olgan faol qurilmalar ro'yxati.
+   * - **DNS**
+     - Yuqori (upstream) DNS serverlar va DNS kesh bandligi.
+   * - **License**
+     - Litsenziya nashri, muddati, yoqilgan funksiyalar va Machine ID.
 
 Navigatsiya
 ===========
 
-Chap tomondagi menyu bo'limlarga (guruhlarga) ajratilgan. Quyida har bir
-guruh va undagi sahifalar keltirilgan:
+Chap tomondagi menyu guruhlarga ajratilgan:
 
-**Dashboard**
-   - *Status* — bosh sahifa (tizimning umumiy holati).
+**Dashboard** — bosh sahifa.
 
 **Network (Tarmoq)**
-   - *Interfaces* — tarmoq interfeyslari.
-   - *Routes* — marshrutlash.
-   - *NAT* — manzil almashtirish.
-   - *DHCP* — DHCP server va relay.
+   - *Interfaces* — tarmoq interfeyslari va VLAN.
+   - *Routes* — marshrutlash jadvali.
+   - *NAT* — manba va manzil NAT, faol sessiyalar.
+   - *DHCP* — DHCP server.
+   - *DNS* — DNS resolver.
 
 **Firewall Policies (Firewall qoidalari)**
-   - *ACL* — firewall qoidalari.
+   - *Firewall Policies* — firewall qoidalari.
+   - *Addresses & Services* — manzil va xizmat obyektlari.
    - *MAC Filter* — MAC manzili bo'yicha filtrlash.
-   - *ABF* — manbaga asoslangan marshrutlash (policy-based routing).
+   - *ABF* — siyosatga asoslangan marshrutlash.
    - *Policer* — trafik tezligini cheklash.
-   - *Flow Monitoring* — trafik oqimlari monitoringi.
+   - *Flow Monitoring* — IPFIX oqim eksporti.
 
-**Security Profiles (Xavfsizlik)**
-   - *IDS/IPS* — hujumlarni aniqlash va oldini olish.
-   - *SSL/TLS Inspection* — shifrlangan trafikni tekshirish.
+**Security Profiles (Xavfsizlik profillari)**
+   - *IDS / IPS* — hujumlarni aniqlash va oldini olish.
+   - *SSL / TLS Inspection* — shifrlangan trafikni tekshirish.
+   - *DNS Filtering* — domenlarni bloklash.
    - *Inspection Certificates* — tekshiruv sertifikatlari.
 
 **VPN**
-   - *Dashboard* — VPN umumiy holati.
+   - *Overview* — VPN umumiy holati.
    - *Site-to-Site* — ofislararo tunnel.
    - *Remote Access* — masofaviy kirish.
-   - *Authorities* — sertifikat markazlari (PKI).
-   - *Settings* — VPN sozlamalari.
+   - *Certificates (PKI)* — sertifikat markazlari va sertifikatlar.
+   - *Settings* — VPN standart sozlamalari.
 
 **System (Tizim)**
-   - *Firewall Users* — foydalanuvchilarni boshqarish.
+   - *Administration* — umumiy sozlamalar, foydalanuvchilar, sana/vaqt,
+     texnik xizmat.
+   - *Diagnostics* — tarmoq testlari va tizim holati.
 
 **Logs (Jurnallar)**
-   - *Firewall Logs* — firewall hodisalari jurnali.
-   - *URL Logs* — ko'rilgan URL manzillar jurnali.
-   - *Config Logs* — konfiguratsiya o'zgarishlari jurnali.
-   - *Auth Logs* — kirish/chiqish jurnali.
-   - *VPN Logs* — VPN hodisalari jurnali.
-   - *IDS/IPS Logs* — hujum ogohlantirishlari jurnali.
-   - *Log settings* — jurnal saqlash sozlamalari.
+   - *Traffic Logs*, *URL Logs*, *DNS Logs*, *VPN Logs*, *IDS/IPS Logs*,
+     *System Logs* va *Log settings*.
 
-Yuqori panel (Top bar)
-----------------------
+Menyuni yig'ish/yoyish uchun sahifa sarlavhasi yonidagi ☰ tugmasidan
+foydalaning.
 
-Yuqori o'ng burchakda quyidagi elementlar joylashgan:
+Yuqori panel
+------------
 
-- **Save** — joriy sozlamalarni doimiy saqlash (qurilma qayta yuklanganda
-  yo'qolmasligi uchun).
-- **Restore** — saqlangan oldingi sozlamalarga qaytarish.
-- **Mavzu (Theme)** — yorug' va qorong'i ko'rinish o'rtasida almashtirgich.
-- **Foydalanuvchi menyusi** — joriy foydalanuvchi nomi, profil va xavfsizlik
-  sozlamalari (Profile & Security) hamda tizimdan chiqish (Sign out).
+Yuqori o'ng burchakda qurilmaning joriy vaqti, sanasi va vaqt mintaqasi
+(masalan, ``UTC+05``) ko'rsatiladi. Uni bosish **Administration → Date &
+time** tabini ochadi.
+
+Foydalanuvchi menyusi
+---------------------
+
+Chap pastki burchakdagi foydalanuvchi nomini bosganda quyidagi menyu ochiladi:
+
+.. image:: /_static/img/user_menu.png
+   :alt: Foydalanuvchi menyusi
+   :align: center
+   :width: 100%
+
+- **Download configuration** — joriy konfiguratsiyani faylga yuklab olish
+  (zaxira nusxa).
+- **Restore from file** — avval saqlangan konfiguratsiya faylidan tiklash.
+- **Language** — interfeys tili: **UZ** (o'zbek) yoki **EN** (ingliz).
+- **Switch theme** — yorug' va qorong'i ko'rinish o'rtasida almashtirish.
+- **Sign Out** — tizimdan chiqish.
+
+Menyuning pastida dasturiy ta'minot versiyasi ko'rsatiladi
+(masalan, *Firewall Version 1.0.0*).
 
 .. tip::
 
    Dashboard kuzatuv uchun qulay boshlang'ich nuqta: agar biror ko'rsatkich
    (masalan, CPU yuki yoki trafik) odatdagidan keskin farq qilsa, tegishli
-   bo'limga (interfeyslar, jurnallar yoki IDS/IPS) o'tib batafsil tekshiring.
+   bo'limga (interfeyslar, jurnallar yoki :doc:`/system/diagnostics`) o'tib
+   batafsil tekshiring.

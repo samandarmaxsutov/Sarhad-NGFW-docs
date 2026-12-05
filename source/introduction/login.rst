@@ -7,17 +7,31 @@ manzili:
 
 .. code-block:: text
 
-   https://<ip>:8443/login
+   https://<mgmt-ip>:8443/login
 
-Masalan: ``https://192.168.1.1:8443/login``
+Masalan: ``https://192.168.255.240:8443/login``
 
-.. image:: ../_static/login_page.png
+.. image:: /_static/img/login_page.png
    :alt: Kirish sahifasi
    :align: center
    :width: 100%
 
-Tizimda standart (bootstrap) holatda ikkita hisob yaratiladi. Ikkalasining
-ham boshlang'ich paroli bir xil:
+Kirish tartibi
+==============
+
+1. **Username** maydoniga foydalanuvchi nomini kiriting.
+2. **Password** maydoniga parolni kiriting.
+3. **Sign In** tugmasini bosing.
+
+Muvaffaqiyatli kirishdan so'ng :doc:`/introduction/dashboard` sahifasi
+ochiladi. Har bir kirish (muvaffaqiyatli yoki muvaffaqiyatsiz) **System Logs**
+jurnalida qayd etiladi (qarang: :doc:`/logs/logs`).
+
+Standart hisoblar
+=================
+
+Tizimda standart holatda ikkita hisob yaratiladi. Ikkalasining ham
+boshlang'ich paroli bir xil:
 
 .. list-table::
    :header-rows: 1
@@ -28,33 +42,55 @@ ham boshlang'ich paroli bir xil:
      - Rol
    * - ``root``
      - ``admin123``
-     - root (to'liq huquq)
+     - root (to'liq huquq, foydalanuvchilarni boshqarish)
    * - ``admin``
      - ``admin123``
-     - admin (boshqaruv)
+     - admin (firewall konfiguratsiyasi)
 
 ``readonly`` rolidagi hisoblar standart holda yaratilmaydi — ularni root yoki
-admin qo'lda qo'shadi (qarang: :doc:`/system/users`).
+admin qo'lda qo'shadi (qarang: :doc:`/system/administration`).
 
 .. warning::
 
-   Birinchi kirishdan so'ng **ikkala** hisobning (``root`` va ``admin``)
-   standart parolini darhol o'zgartiring — aks holda tizim jiddiy xavf
-   ostida qoladi.
+   Birinchi kirishda tizim **boshlang'ich parolni almashtirishni** talab
+   qiladi. **Ikkala** hisobning (``root`` va ``admin``) standart parolini
+   darhol o'zgartiring — aks holda tizim jiddiy xavf ostida qoladi.
+
+Brauzer sertifikat ogohlantirishi
+=================================
+
+Boshqaruv paneli qurilmaning o'z CA'si imzolagan sertifikat bilan ishlaydi,
+shuning uchun brauzer birinchi marta ogohlantirish ko'rsatadi. Buni bartaraf
+qilish uchun **System → Administration → General** tabidagi
+**Download CA certificate** tugmasi orqali CA sertifikatini yuklab oling va
+uni boshqaruv kompyuterlariga ishonchli sertifikat sifatida o'rnating
+(qarang: :doc:`/system/administration`).
 
 Foydalanuvchi rollari
----------------------
-
-Tizimda uchta rol mavjud:
+=====================
 
 **root**
    Barcha huquqlarga ega: tizimni to'liq boshqarish, konfiguratsiyani
    o'zgartirish, foydalanuvchilar va litsenziyani boshqarish.
 
 **admin**
-   Konfiguratsiyani ko'rish va o'zgartirish hamda foydalanuvchilarni boshqarish
-   huquqiga ega. Ayrim tizim darajasidagi amallar faqat root uchun.
+   Konfiguratsiyani ko'rish va o'zgartirish huquqiga ega. Ayrim tizim
+   darajasidagi amallar (masalan, boshqa admin hisoblarini boshqarish)
+   faqat root uchun.
 
 **readonly**
    Faqat ko'rish huquqi: tizim holati, statistika va hisobotlarni ko'radi,
    lekin sozlamalarni o'zgartira olmaydi.
+
+Sessiya muddati
+===============
+
+Faolsizlik va maksimal sessiya davomiyligi **Administration → General**
+tabidagi **Sign-in sessions** bo'limida sozlanadi. Belgilangan vaqt o'tgach
+tizim qayta kirishni so'raydi.
+
+Tizimdan chiqish
+================
+
+Chap pastki burchakdagi foydalanuvchi nomini bosing va menyudan
+**Sign Out** ni tanlang.

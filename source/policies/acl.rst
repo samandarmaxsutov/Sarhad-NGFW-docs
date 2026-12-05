@@ -1,14 +1,13 @@
 ============================================
-Firewall qoidalari (Firewall Policies / ACL)
+Firewall qoidalari (Firewall Policies)
 ============================================
 
-Firewall qoidalari tarmoq trafigining qaysi qismiga ruxsat berilishini (permit)
-yoki bloklanishini (deny) belgilaydi. Sarhad NGFW da bu qoidalar
-**siyosatlar (policies)** sifatida boshqariladi va interfeyslarga avtomatik
-qo'llaniladi. Ushbu bo'limga o'tish uchun chap menyudagi
-**Firewall → ACL** bo'limini tanlang (``/acl``).
+Firewall qoidalari tarmoq trafigining qaysi qismiga ruxsat berilishini
+(**Allow**) yoki bloklanishini (**Deny**) belgilaydi. Ushbu bo'limga o'tish
+uchun chap menyudagi **Firewall Policies → Firewall Policies** bo'limini
+tanlang (``/acl``).
 
-.. image:: ../_static/acl.png
+.. image:: /_static/img/acl.png
    :alt: Firewall qoidalari sahifasi
    :align: center
    :width: 100%
@@ -16,107 +15,142 @@ qo'llaniladi. Ushbu bo'limga o'tish uchun chap menyudagi
 Qoidalar qanday ishlaydi
 ========================
 
-- Har bir siyosat (policy) — bu nomlangan va tartiblangan qoida bo'lib, trafik
-  uning belgilariga mos kelganda tegishli amalni bajaradi.
 - Qoidalar **yuqoridan pastga** qarab tekshiriladi. Trafik birinchi mos kelgan
-  qoidaning amaliga (permit yoki deny) bo'ysunadi, keyingi qoidalar tekshirilmaydi.
-- Ro'yxat oxirida yashirin "barchasini taqiqlash" (implicit deny) qoidasi
-  amal qiladi: hech bir qoidaga mos kelmagan trafik bloklanadi.
-- Bundan tashqari, zonalar (WAN/LAN/DMZ) o'rtasidagi trafik uchun tizim
-  **zona qoidalarini** avtomatik yaratadi.
+  qoidaning amaliga bo'ysunadi, keyingi qoidalar tekshirilmaydi.
+- Hech bir qoidaga mos kelmagan trafik **built-in zone rules** (zonalar
+  asosidagi o'rnatilgan qoidalar) ga o'tadi.
+- Ro'yxat oxirida **Implicit deny** amal qiladi: hech bir qoidaga mos
+  kelmagan trafik bloklanadi.
 
-Qoida tarkibi
-=============
-
-Har bir firewall qoidasi quyidagi maydonlardan iborat:
+Qoidalar jadvali
+================
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 75
+   :widths: 22 78
 
-   * - Maydon
+   * - Ustun
      - Tavsifi
-   * - **Nom (Name)**
-     - Qoidaning tushunarli nomi (masalan, ``Veb-serverga ruxsat``).
-   * - **Yo'nalish (From / To)**
-     - Trafik qayerdan (From — kiruvchi) va qayerga (To — chiquvchi) yo'nalishi.
-   * - **Manba (Source)**
-     - Trafik qayerdan kelishi: ``any``, IP manzil yoki tarmoq (CIDR).
-   * - **Manzil (Destination)**
-     - Trafik qayerga borishi: ``any``, IP manzil yoki tarmoq (CIDR).
-   * - **Protokol (Protocol)**
-     - TCP, UDP, ICMP yoki "barchasi" (any).
-   * - **Portlar (Ports)**
-     - Manzil portlari (masalan, ``80``, ``443``, ``1000-2000``).
-   * - **Amal (Action)**
-     - ``Permit`` (ruxsat) yoki ``Deny`` (taqiq).
-   * - **Tartib (Order)**
-     - Qoidaning tekshirilish tartibi. Raqam qancha kichik bo'lsa, qoida shuncha
-       oldin tekshiriladi (``lower = first``).
-   * - **Holati (Enabled)**
-     - Qoida yoqilgan yoki o'chirilgan. O'chirilgan qoida ro'yxatdan
-       olib tashlanmasdan vaqtincha ishlamay turadi.
+   * - **#**
+     - Tartib raqami. Qoidani chap tomondagi ⠿ dastasidan ushlab sudrab
+       tartibini o'zgartirish mumkin.
+   * - **Policy**
+     - Qoida nomi.
+   * - **From / To**
+     - Kiruvchi va chiquvchi interfeys (zona belgisi bilan).
+   * - **Source / Destination**
+     - Manba va manzil: manzil obyekti, guruh yoki CIDR.
+   * - **Service**
+     - Xizmat obyekti (masalan, ``PING``, ``HTTPS``, ``ALL``).
+   * - **Action**
+     - ``Allow`` yoki ``Deny``; jurnalga yozilsa ``Logged`` belgisi.
+   * - **Hits today**
+     - Bugun qoidaga mos kelgan paketlar va baytlar soni.
+   * - **Actions**
+     - Vaqtincha o'chirish (⏸), tahrirlash, nusxalash va o'chirish.
+
+Yuqori qatorda **Search** (qidiruv), **Apply Rules** va **Add Policy**
+tugmalari, hamda oxirgi qo'llanish vaqti (masalan, *Applied 1 d ago*)
+ko'rsatiladi.
 
 Yangi qoida qo'shish
 ====================
 
-1. **Add Policy** tugmasini bosing.
-2. Yuqorida keltirilgan maydonlarni to'ldiring.
-3. Amalni (Permit yoki Deny) tanlang.
-4. **Saqlash (Save)** tugmasini bosing.
+**Add Policy** tugmasini bosing — o'ng tomonda qoida paneli ochiladi.
 
-.. image:: ../_static/add_policy.png
-   :alt: Yangi firewall qoidasini qo'shish oynasi
+.. image:: /_static/img/acl_add.png
+   :alt: Yangi firewall qoidasini qo'shish
    :align: center
    :width: 100%
 
-Qoidalarni qo'shib yoki o'zgartirib bo'lgach, ularni kuchga kiritish uchun
-**Apply rules** tugmasini bosing — shundan so'ng qoidalar interfeyslarga
-qo'llaniladi.
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Maydon
+     - Tavsifi
+   * - **Name**
+     - Qoidaning tushunarli nomi (masalan, ``Guest Wi-Fi to internet, HTTPS
+       only``). Nom kiritilmaguncha qoidani saqlab bo'lmaydi.
+   * - **Incoming interface**
+     - *Traffic path* — trafik kiradigan interfeys.
+   * - **Outgoing interface**
+     - Trafik chiqadigan interfeys.
+   * - **Source**
+     - *Match* — manba: ``any``, manzil obyekti/guruhi yoki CIDR. **+**
+       tugmasi orqali obyektlarni tanlang.
+   * - **Destination**
+     - Manzil: ``any``, obyekt/guruh yoki CIDR.
+   * - **Service**
+     - Xizmat obyekti/guruhi (masalan, ``HTTPS``). Ro'yxatda yo'q
+       protokol/port uchun **Advanced: custom protocol & ports** havolasidan
+       foydalaning.
+   * - **Action**
+     - *Decision* — ``Allow`` (ruxsat) yoki ``Deny`` (taqiq).
+   * - **Order**
+     - Tekshirish tartibi (``lower = first`` — kichik raqam birinchi).
+   * - **Log**
+     - **Log matched traffic** — mos kelgan trafikni
+       :doc:`/logs/logs` dagi Traffic Logs jurnaliga yozish.
+
+Panel pastida qoidaning qisqacha tavsifi ko'rsatiladi (masalan,
+*Allow any traffic from anywhere to anywhere · WAN → LAN*) — saqlashdan oldin
+uni tekshiring. So'ng **Save Policy** tugmasini bosing.
+
+Qoidalarni kuchga kiritish
+==========================
+
+Qoidalarni qo'shib, tahrirlab yoki tartibini o'zgartirib bo'lgach,
+**Apply Rules** tugmasini bosing.
 
 .. warning::
 
-   Qoidani saqlash (**Save**) — uni faqat ro'yxatga qo'shadi, lekin hali
-   ishga tushirmaydi. **Apply rules** tugmasi bosilmaguncha qoidalar
-   **ishlamaydi**. Har qanday o'zgarish (qo'shish, tahrirlash, o'chirish,
-   yoqish/o'chirish yoki tartibni o'zgartirish) dan so'ng **Apply rules**
-   tugmasini bosishni unutmang.
+   **Save Policy** qoidani faqat ro'yxatga qo'shadi. **Apply Rules** bosilmaguncha
+   o'zgarishlar **ishlamaydi**. Qo'llanmagan o'zgarishlar bilan sahifadan
+   chiqmoqchi bo'lsangiz, tizim ogohlantiradi: **Stay on page**,
+   **Leave without applying** yoki **Apply and continue**.
 
-Misol: Tashqaridan veb-serverga ruxsat berish
+Misol: tashqaridan veb-serverga ruxsat berish
 ---------------------------------------------
 
-- **Nom:** ``HTTPS ruxsat``
-- **Amal:** Permit
-- **Manba:** ``any`` (istalgan manzil)
-- **Manzil:** ``192.168.10.20`` (ichki veb-server)
-- **Protokol:** TCP
-- **Manzil porti:** ``443``
+- **Name:** ``HTTPS to web server``
+- **Incoming interface:** ``WAN``; **Outgoing interface:** ``LAN``
+- **Source:** ``any``
+- **Destination:** ``Web-Server`` manzil obyekti (``192.168.51.20``)
+- **Service:** ``HTTPS``
+- **Action:** Allow; **Log:** yoqilgan
 
-Qoidalar tartibini o'zgartirish
-===============================
+Server tashqaridan ko'rinishi uchun :doc:`/network/nat` da DNAT moslashuvi ham
+kerak bo'ladi.
 
-Qoidalar tartibi muhim, chunki trafik birinchi mos kelgan qoidaga bo'ysunadi.
-Tartib **Order** maydoni orqali belgilanadi: bu raqam qancha kichik bo'lsa,
-qoida shuncha oldin tekshiriladi (``lower = first``). Tartibni o'zgartirish
-uchun qoidani tahrirlab, uning **Order** qiymatini o'zgartiring.
+Built-in zone rules
+===================
+
+Sahifa pastidagi **Built-in zone rules** bo'limini oching — interfeys
+zonalari asosida avtomatik qo'llaniladigan qoidalar ko'rsatiladi. Ularni
+o'zgartirib bo'lmaydi, faqat jurnalga yozishni (**Log**) yoqish/o'chirish
+mumkin.
+
+.. image:: /_static/img/acl_zone_rules.png
+   :alt: Zonalar asosidagi o'rnatilgan qoidalar
+   :align: center
+   :width: 100%
+
+Har bir qoida uchun interfeys, yo'nalish, qoida, amal va **Why** (nima uchun
+kerakligi) ustuni ko'rsatiladi. Masalan:
+
+- **LAN → internet** — ``Allow (stateful)``: chiquvchi trafikka ruxsat,
+  javoblar so'rov yuborgan ulanishga moslashtiriladi; so'ralmagan kiruvchi
+  trafik o'tkazilmaydi.
+- **DHCP from the internet side** (WAN) — ``Deny``: provayder tarmog'idan
+  kelgan DHCP so'rovlari bloklanadi.
+- **Implicit deny** (barcha interfeyslar) — hech bir qoidaga mos kelmagan
+  trafik bloklanadi.
 
 .. tip::
 
-   Aniqroq (spetsifik) qoidalarga kichikroq **Order** raqamini bering, shunda
-   ular umumiyroq qoidalardan oldin tekshiriladi. Masalan, "bitta IP'ni
-   bloklash" qoidasiga "butun tarmoqqa ruxsat berish" qoidasidan kichikroq
-   Order qiymatini qo'ying.
-
-Qoidani tahrirlash va o'chirish
-===============================
-
-- **Tahrirlash (Edit)** — mavjud qoidaning parametrlarini o'zgartirish.
-- **O'chirish (Delete)** — qoidani butunlay olib tashlash.
-- **Yoqish/O'chirish (Enable/Disable)** — qoidani o'chirmasdan vaqtincha
-  faolsizlantirish.
-
-Bog'liq bo'limlar
-=================
-
-- MAC manzillari bo'yicha filtrlash: :doc:`/policies/mac-filter`
-- Trafik tezligini cheklash: :doc:`/policies/policer`
+   Aniqroq qoidalarni yuqoriga qo'ying. Masalan, "bitta hostni bloklash"
+   qoidasi "butun tarmoqqa ruxsat" qoidasidan oldin turishi kerak.
+   Manba/manzil sifatida CIDR o'rniga :doc:`/policies/objects` dagi
+   obyektlardan foydalaning — obyekt o'zgarsa, barcha qoidalar unga
+   avtomatik moslashadi.

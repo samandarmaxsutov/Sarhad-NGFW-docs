@@ -46,8 +46,8 @@ html_theme_options = {
 }
 
 # Hujjat versiyasini pastki qismda ko'rsatish uchun:
-version = '2026.1'
-release = 'v2026.1.0'
+version = '2026.2'
+release = 'v2026.2.0'
 
 # source/conf.py fayliga qo'shing:
 

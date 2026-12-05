@@ -5,6 +5,8 @@ Sarhad Next-Generation Firewall (Sarhad NGFW)
 
 **Sarhad NGFW** — korporativ tarmoqlarni himoya qilish, murakkab kiber tahdidlarga qarshi turish va yuqori tezlikdagi tarmoq trafigini tahlil qilish uchun mo'ljallangan yangi avlod tarmoq xavfsizlik devori.
 
+Ushbu qo'llanma **Sarhad FW 1.0.0** dasturiy ta'minoti veb-interfeysi asosida tayyorlangan.
+
 .. note::
 
    📥 Qo'llanmaning to'liq PDF versiyasini yuklab olish:
@@ -28,31 +30,35 @@ Sarhad Next-Generation Firewall (Sarhad NGFW)
 
 .. toctree::
    :maxdepth: 2
-   :caption: Tarmoq Sozlamalari
+   :caption: Tarmoq Sozlamalari (Network)
    :numbered:
 
    network/interface
    network/routing
    network/nat
    network/dhcp
+   network/dns
 
 .. toctree::
    :maxdepth: 2
-   :caption: Firewall Qoidalarini Sozlash
+   :caption: Firewall Qoidalari (Firewall Policies)
    :numbered:
 
    policies/acl
+   policies/objects
    policies/mac-filter
    policies/abf
    policies/policer
+   policies/flow
 
 .. toctree::
    :maxdepth: 2
-   :caption: Xavfsizlik Xususiyatlarini Sozlash
+   :caption: Xavfsizlik Profillari (Security Profiles)
    :numbered:
 
    security/ids
    security/tls-interception
+   security/dns-filter
    security/certificates
 
 .. toctree::
@@ -61,23 +67,22 @@ Sarhad Next-Generation Firewall (Sarhad NGFW)
    :numbered:
 
    vpn/overview
-   vpn/ra
    vpn/s2s
+   vpn/ra
    vpn/authorities
    vpn/settings
 
 .. toctree::
    :maxdepth: 2
-   :caption: Tizim Sozlamalari
+   :caption: Tizim Sozlamalari (System)
    :numbered:
 
-   system/users
+   system/administration
+   system/diagnostics
 
 .. toctree::
    :maxdepth: 2
-   :caption: Tizim Monitoring va Hisobot
+   :caption: Jurnallar (Logs)
    :numbered:
 
-   monitoring/logs
-   monitoring/flow
-
+   logs/logs
