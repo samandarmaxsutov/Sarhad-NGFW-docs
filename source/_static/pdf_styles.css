@@ -5,12 +5,8 @@
 
   /* ---- Mundarija (Table of Contents) ---- */
 
-  /* Sarlavha matnini "Table of Contents" o'rniga "Mundarija" qilish */
-  .sphinxsidebarwrapper > div > h3 > a {
-    font-size: 0 !important;          /* asl inglizcha matnni yashirish */
-  }
-  .sphinxsidebarwrapper > div > h3 > a::after {
-    content: "Mundarija";
+  /* "Mundarija" sarlavhasi (matni _templates/localtoc.html da, havolasiz) */
+  .sphinxsidebarwrapper > div > h3 {
     font-size: 24pt;
     color: #1e4537;
   }

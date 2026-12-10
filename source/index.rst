@@ -7,10 +7,12 @@ Sarhad Next-Generation Firewall (Sarhad NGFW)
 
 Ushbu qo'llanma **Sarhad FW 1.0.0** dasturiy ta'minoti veb-interfeysi asosida tayyorlangan.
 
-.. note::
+.. only:: not simplepdf
 
-   📥 Qo'llanmaning to'liq PDF versiyasini yuklab olish:
-   :download:`SarhadNGFW.pdf </_static/SarhadNGFW.pdf>`
+   .. note::
+
+      📥 Qo'llanmaning to'liq PDF versiyasini yuklab olish:
+      :download:`SarhadNGFW.pdf </_static/SarhadNGFW.pdf>`
 
 .. image:: /_static/test_ar.png
    :alt: Sarhad NGFW Tizim Sxemasi

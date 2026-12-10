@@ -1,0 +1,9 @@
+{# Sphinx'ning localtoc.html shabloni o'rniga (PDF mundarijasi uchun ishlatiladi).
+   Sarlavha havolasiz: asl shablondagi <a href="#"> PDF (simplepdf) ichida
+   build mashinasidagi lokal index.html fayliga havola bo'lib qolardi. #}
+{%- if display_toc %}
+  <div>
+    <h3>Mundarija</h3>
+    {{ toc }}
+  </div>
+{%- endif %}

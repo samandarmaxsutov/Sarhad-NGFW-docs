@@ -85,3 +85,7 @@ simplepdf_vars = {
 # Eslatma: bu HTML build'ga ham yuklanadi, lekin qoidalar @media print ichida
 # bo'lgani uchun ekran ko'rinishiga ta'sir qilmaydi.
 html_css_files = ['pdf_styles.css']
+# Kichraytirilgan (:width:) rasmlarni to'liq rasmga havola bilan o'ramaslik.
+# Aks holda PDF'da rasmlar build mashinasidagi lokal fayl yo'liga
+# (file:///tmp/...) havola bo'lib qoladi.
+html_scaled_image_link = False
